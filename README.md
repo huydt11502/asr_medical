@@ -34,6 +34,7 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
 python -m pip install -r requirements.txt
+python -m pip install -e .
 ```
 
 Trên Windows, kích hoạt môi trường bằng `.venv\Scripts\Activate.ps1`. Kiểm tra `python -c "import torch; print(torch.cuda.is_available())"`: script pilot yêu cầu CUDA và sẽ dừng nếu không có GPU tương thích. Việc cài trên Colab hoặc môi trường khác có thể cần điều chỉnh theo phiên bản có sẵn.
