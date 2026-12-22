@@ -1,0 +1,3 @@
+run_id,date,commit,exp,config,data,seed,normalize_version,dev_result,test_result,notes
+E1-dev-200,2026-12-17,,E1,results/runs/E1-dev-200-20261217/config.json,VietMed-dev first 200,,v0.1,WER raw 0.2016212846 CER raw 0.1215742432 WER v0.1 0.1679484515 CER v0.1 0.1131525658,,Exploratory; commit and persistent console log pending; predictions stored on server
+E1-test-200,2026-12-20,,E1,results/runs/E1-test-200-20261220/config.json,VietMed-test first 200,,v0.1,,WER raw 0.1506320977 CER raw 0.0838255000 WER v0.1 0.1191343475 CER v0.1 0.0755372475,Week 1 baseline; commit pending; predictions stored outside repo

@@ -1,0 +1,13 @@
+# Tóm tắt để đọc; script pilot hiện không tự nạp file YAML này.
+# Cấu hình thực tế của lần chạy: results/runs/E1-test-200-20261220/config.json.
+exp: E1
+model:
+  name: phowhisper-small
+  hf_id: vinai/PhoWhisper-small
+data:
+  split: test
+  selection: first_200
+decode:
+  num_beams: 1
+  language: vi
+  task: transcribe

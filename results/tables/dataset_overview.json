@@ -1,0 +1,437 @@
+{
+  "vietmed": {
+    "train": {
+      "rows": 2773,
+      "hours": 4.7988888888888885,
+      "duration_missing": 0,
+      "speaker_ids": 13,
+      "tokens_whitespace_v01": 68776,
+      "unique_tokens_v01": 1741,
+      "duration_seconds": {
+        "min": 1.0,
+        "mean": 6.230075730256041,
+        "median": 6.0,
+        "max": 13.0,
+        "bins": {
+          "<5": 17,
+          "5-<10": 2745,
+          "10-<20": 11,
+          ">=20": 0
+        }
+      },
+      "regions": {
+        "Central Highland": {
+          "rows": 121,
+          "hours": 0.2086111111111111
+        },
+        "North": {
+          "rows": 1246,
+          "hours": 2.1233333333333335
+        },
+        "South East": {
+          "rows": 1406,
+          "hours": 2.4669444444444446
+        }
+      },
+      "conditions": {
+        "Consultation": {
+          "rows": 1585,
+          "hours": 2.777222222222222
+        },
+        "Tel": {
+          "rows": 1188,
+          "hours": 2.0216666666666665
+        }
+      },
+      "gender_labels": {
+        "Male": 1955,
+        "Female": 818
+      }
+    },
+    "dev": {
+      "rows": 2912,
+      "hours": 4.958333333333333,
+      "duration_missing": 0,
+      "speaker_ids": 21,
+      "tokens_whitespace_v01": 70546,
+      "unique_tokens_v01": 1998,
+      "duration_seconds": {
+        "min": 1.0,
+        "mean": 6.1298076923076925,
+        "median": 6.0,
+        "max": 10.0,
+        "bins": {
+          "<5": 99,
+          "5-<10": 2809,
+          "10-<20": 4,
+          ">=20": 0
+        }
+      },
+      "regions": {
+        "Central Highland": {
+          "rows": 116,
+          "hours": 0.20444444444444446
+        },
+        "North": {
+          "rows": 1323,
+          "hours": 2.2952777777777778
+        },
+        "South East": {
+          "rows": 1133,
+          "hours": 1.8816666666666666
+        },
+        "South West": {
+          "rows": 340,
+          "hours": 0.5769444444444445
+        }
+      },
+      "conditions": {
+        "Book": {
+          "rows": 832,
+          "hours": 1.4691666666666667
+        },
+        "Consultation": {
+          "rows": 458,
+          "hours": 0.7858333333333334
+        },
+        "Talkshow": {
+          "rows": 143,
+          "hours": 0.25722222222222224
+        },
+        "Tel": {
+          "rows": 1479,
+          "hours": 2.446111111111111
+        }
+      },
+      "gender_labels": {
+        "Female": 982,
+        "Male": 1930
+      }
+    },
+    "test": {
+      "rows": 3437,
+      "hours": 6.022222222222222,
+      "duration_missing": 0,
+      "speaker_ids": 27,
+      "tokens_whitespace_v01": 77492,
+      "unique_tokens_v01": 2120,
+      "duration_seconds": {
+        "min": 2.0,
+        "mean": 6.307826592958976,
+        "median": 6.0,
+        "max": 49.0,
+        "bins": {
+          "<5": 5,
+          "5-<10": 3411,
+          "10-<20": 20,
+          ">=20": 1
+        }
+      },
+      "regions": {
+        "North": {
+          "rows": 693,
+          "hours": 1.2391666666666667
+        },
+        "North Central Coast": {
+          "rows": 21,
+          "hours": 0.04083333333333333
+        },
+        "South Central Coast": {
+          "rows": 809,
+          "hours": 1.4227777777777777
+        },
+        "South East": {
+          "rows": 750,
+          "hours": 1.2816666666666667
+        },
+        "South West": {
+          "rows": 1164,
+          "hours": 2.037777777777778
+        }
+      },
+      "conditions": {
+        "Consultation": {
+          "rows": 446,
+          "hours": 0.7763888888888889
+        },
+        "Diagnosis": {
+          "rows": 192,
+          "hours": 0.33444444444444443
+        },
+        "Lectures": {
+          "rows": 384,
+          "hours": 0.6872222222222222
+        },
+        "News": {
+          "rows": 312,
+          "hours": 0.5355555555555556
+        },
+        "Podcast": {
+          "rows": 766,
+          "hours": 1.3266666666666667
+        },
+        "Talkshow": {
+          "rows": 730,
+          "hours": 1.2741666666666667
+        },
+        "Tel": {
+          "rows": 607,
+          "hours": 1.0877777777777777
+        }
+      },
+      "gender_labels": {
+        "Female": 2322,
+        "Male": 1115
+      }
+    },
+    "total": {
+      "rows": 9122,
+      "hours": 15.779444444444444,
+      "duration_missing": 0,
+      "speaker_ids": 61,
+      "tokens_whitespace_v01": 216814,
+      "unique_tokens_v01": 2815,
+      "duration_seconds": {
+        "min": 1.0,
+        "mean": 6.227362420521815,
+        "median": 6.0,
+        "max": 49.0,
+        "bins": {
+          "<5": 121,
+          "5-<10": 8965,
+          "10-<20": 35,
+          ">=20": 1
+        }
+      },
+      "regions": {
+        "Central Highland": {
+          "rows": 237,
+          "hours": 0.41305555555555556
+        },
+        "North": {
+          "rows": 3262,
+          "hours": 5.657777777777778
+        },
+        "North Central Coast": {
+          "rows": 21,
+          "hours": 0.04083333333333333
+        },
+        "South Central Coast": {
+          "rows": 809,
+          "hours": 1.4227777777777777
+        },
+        "South East": {
+          "rows": 3289,
+          "hours": 5.630277777777778
+        },
+        "South West": {
+          "rows": 1504,
+          "hours": 2.6147222222222224
+        }
+      },
+      "conditions": {
+        "Book": {
+          "rows": 832,
+          "hours": 1.4691666666666667
+        },
+        "Consultation": {
+          "rows": 2489,
+          "hours": 4.339444444444444
+        },
+        "Diagnosis": {
+          "rows": 192,
+          "hours": 0.33444444444444443
+        },
+        "Lectures": {
+          "rows": 384,
+          "hours": 0.6872222222222222
+        },
+        "News": {
+          "rows": 312,
+          "hours": 0.5355555555555556
+        },
+        "Podcast": {
+          "rows": 766,
+          "hours": 1.3266666666666667
+        },
+        "Talkshow": {
+          "rows": 873,
+          "hours": 1.531388888888889
+        },
+        "Tel": {
+          "rows": 3274,
+          "hours": 5.555555555555555
+        }
+      },
+      "gender_labels": {
+        "Male": 5000,
+        "Female": 4122
+      }
+    }
+  },
+  "vimd": {
+    "train": {
+      "rows": 15023,
+      "hours": 81.42912087214943,
+      "duration_missing": 0,
+      "speaker_ids": 10291,
+      "tokens_whitespace_v01": 981391,
+      "unique_tokens_v01": 4812,
+      "duration_seconds": {
+        "min": 1.0539909297052155,
+        "mean": 19.513068970228264,
+        "median": 19.508004535147393,
+        "max": 35.284013605442176,
+        "bins": {
+          "<5": 128,
+          "5-<10": 895,
+          "10-<20": 6921,
+          ">=20": 7079
+        }
+      },
+      "regions": {
+        "Central": {
+          "rows": 4705,
+          "hours": 24.975568086183568
+        },
+        "North": {
+          "rows": 5913,
+          "hours": 32.26963480914593
+        },
+        "South": {
+          "rows": 4405,
+          "hours": 24.18391797682046
+        }
+      },
+      "conditions": {},
+      "gender_labels": {
+        "1": 10814,
+        "0": 4209
+      }
+    },
+    "valid": {
+      "rows": 1900,
+      "hours": 10.261993496433314,
+      "duration_missing": 0,
+      "speaker_ids": 1320,
+      "tokens_whitespace_v01": 125305,
+      "unique_tokens_v01": 2660,
+      "duration_seconds": {
+        "min": 1.301156462585034,
+        "mean": 19.443777151136768,
+        "median": 19.605498866213154,
+        "max": 31.834,
+        "bins": {
+          "<5": 21,
+          "5-<10": 118,
+          "10-<20": 864,
+          ">=20": 897
+        }
+      },
+      "regions": {
+        "Central": {
+          "rows": 602,
+          "hours": 3.2049758521904086
+        },
+        "North": {
+          "rows": 752,
+          "hours": 4.077328471907282
+        },
+        "South": {
+          "rows": 546,
+          "hours": 2.9796891723356027
+        }
+      },
+      "conditions": {},
+      "gender_labels": {
+        "1": 1360,
+        "0": 540
+      }
+    },
+    "test": {
+      "rows": 2026,
+      "hours": 10.872354806862527,
+      "duration_missing": 0,
+      "speaker_ids": 1344,
+      "tokens_whitespace_v01": 132471,
+      "unique_tokens_v01": 2723,
+      "duration_seconds": {
+        "min": 2.5360090702947846,
+        "mean": 19.319090476162494,
+        "median": 19.514626346371884,
+        "max": 32.03299319727891,
+        "bins": {
+          "<5": 24,
+          "5-<10": 158,
+          "10-<20": 869,
+          ">=20": 975
+        }
+      },
+      "regions": {
+        "Central": {
+          "rows": 623,
+          "hours": 3.287997051130637
+        },
+        "North": {
+          "rows": 783,
+          "hours": 4.243328472537161
+        },
+        "South": {
+          "rows": 620,
+          "hours": 3.3410292831947594
+        }
+      },
+      "conditions": {},
+      "gender_labels": {
+        "1": 1430,
+        "0": 596
+      }
+    },
+    "total": {
+      "rows": 18949,
+      "hours": 102.56346917544543,
+      "duration_missing": 0,
+      "speaker_ids": 12953,
+      "tokens_whitespace_v01": 1239167,
+      "unique_tokens_v01": 5155,
+      "duration_seconds": {
+        "min": 1.0539909297052155,
+        "mean": 19.48538123550606,
+        "median": 19.520997732426302,
+        "max": 35.284013605442176,
+        "bins": {
+          "<5": 173,
+          "5-<10": 1171,
+          "10-<20": 8654,
+          ">=20": 8951
+        }
+      },
+      "regions": {
+        "Central": {
+          "rows": 5930,
+          "hours": 31.468540989504593
+        },
+        "North": {
+          "rows": 7448,
+          "hours": 40.590291753590435
+        },
+        "South": {
+          "rows": 5571,
+          "hours": 30.504636432350818
+        }
+      },
+      "conditions": {},
+      "gender_labels": {
+        "1": 13604,
+        "0": 5345
+      }
+    }
+  },
+  "methods": {
+    "speaker": "unique nonempty identifiers; total deduplicated across splits",
+    "tokens": "v0.1 normalized whitespace tokens; not linguistically segmented Vietnamese words",
+    "duration": "VietMed duration column; ViMD audio frames/sample rate",
+    "vietmed_revision": "3cec171fa8653db0549783a47268f8680014df84",
+    "vimd_revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398"
+  }
+}

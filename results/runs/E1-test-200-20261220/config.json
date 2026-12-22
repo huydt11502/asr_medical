@@ -1,0 +1,19 @@
+{
+  "split": "test",
+  "selection": "first rows in dataset order",
+  "count": 200,
+  "dataset_revision": "3cec171fa8653db0549783a47268f8680014df84",
+  "model": "vinai/PhoWhisper-small",
+  "model_revision": "a86b604c346caf7148c37512eafe783a16420adb",
+  "num_beams": 1,
+  "normalization_version": "v0.1",
+  "python": "3.12.16",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.46.3",
+  "gpu": "Tesla P40",
+  "elapsed_seconds": 253.56552457809448,
+  "script_sha256": "a27f25372833f938cebae7084167f7acc41710fd918da99d214a1f0f02a5e8cb",
+  "normalize_sha256": "74d77a4b8d84414c272327ed5bdac846147ebe8f2bdbea2d1a51edbc91f9a15d",
+  "git_commit": null,
+  "note": "Local repo not initialized; commit pending. Week 1 test baseline; model and decoding fixed before test."
+}
