@@ -1,0 +1,17 @@
+Summary of server logs; full logs remain on server and in local archive.
+
+===== r2_v02_queue_01.log =====
+START small 2026-12-23T08:35:21+07:00
+{"rows": 3437, "wer_raw": 0.2201287891497077, "cer_raw": 0.1458304684897767, "wer_v02": 0.18691612903225807, "cer_v02": 0.13714435878396752, "audio_seconds_decoded": 21680.0, "inference_seconds": 1087.516463348642, "rtf_inference": 0.05016219849394105, "elapsed_seconds": 1119.1274659046903}
+FINISH small exit=0 2026-12-23T08:54:07+07:00
+START ctc 2026-12-23T08:54:07+07:00
+{"rows": 3437, "wer_raw": 0.20601102063465435, "cer_raw": 0.12617229398337015, "wer_v02": 0.20418064516129034, "cer_v02": 0.12443584784010316, "audio_seconds_decoded": 21680.0, "inference_seconds": 73.52442393731326, "rtf_inference": 0.00339134796758825, "elapsed_seconds": 98.95687080547214}
+FINISH ctc exit=0 2026-12-23T08:55:53+07:00
+START medium 2026-12-23T08:55:53+07:00
+medium test: 1620/3437
+===== r2_v02_medium_resume.log =====
+medium test: 1817/1817
+{"rows": 1817, "wer_raw": 0.20634158059092, "cer_raw": 0.13499831444945348, "wer_v02": 0.17187049668556056, "cer_v02": 0.1251256970472621, "audio_seconds_decoded": 11399.0, "inference_seconds": 1226.245309714228, "rtf_inference": 0.10757481443233861, "elapsed_seconds": 1282.8455924801528}
+===== r2_v02_medium_merge.log =====
+Resumed run complete; validating and merging.
+{"rows": 3437, "wer_raw": 0.21207624111187107, "cer_raw": 0.1471261417356521, "wer_v02": 0.17766451612903225, "cer_v02": 0.13856829869737, "rtf_inference": null, "rtf_note": "unavailable: first run stopped before timing was saved"}
