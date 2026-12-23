@@ -22,7 +22,8 @@ from transformers.modeling_outputs import CausalLMOutput
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from thesis_asr.text.normalize import NORMALIZE_VERSION, normalize
+from thesis_asr.text.normalize_v02 import NORMALIZE_VERSION, normalize_v02 as normalize
+from thesis_asr.text.normalize import normalize as normalize_v01
 
 DATA_REVISION = "3cec171fa8653db0549783a47268f8680014df84"
 MODELS = {"small": "vinai/PhoWhisper-small", "medium": "vinai/PhoWhisper-medium",
@@ -121,7 +122,8 @@ def main():
               "gpu": torch.cuda.get_device_name(0), "git_commit": commit,
               "source_commit_declared": args.code_commit,
               "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              "normalize_sha256": hashlib.sha256(Path(normalize.__code__.co_filename).read_bytes()).hexdigest()}
+              "normalize_sha256": hashlib.sha256(Path(normalize.__code__.co_filename).read_bytes()).hexdigest(),
+              "normalize_v01_base_sha256": hashlib.sha256(Path(normalize_v01.__code__.co_filename).read_bytes()).hexdigest()}
     (args.output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     predictions, audio_seconds, infer_seconds = [], 0.0, 0.0
     with (args.output / "predictions.jsonl").open("x", encoding="utf-8") as output:
@@ -171,7 +173,7 @@ def main():
     nr = [r["reference_normalized"] for r in predictions]
     nh = [r["prediction_normalized"] for r in predictions]
     metrics = {"rows": n, "wer_raw": jiwer.wer(refs, hyps), "cer_raw": jiwer.cer(refs, hyps),
-               "wer_v01": jiwer.wer(nr, nh), "cer_v01": jiwer.cer(nr, nh),
+               "wer_v02": jiwer.wer(nr, nh), "cer_v02": jiwer.cer(nr, nh),
                "audio_seconds_decoded": audio_seconds, "inference_seconds": infer_seconds,
                "rtf_inference": infer_seconds / audio_seconds, "elapsed_seconds": time.monotonic() - start}
     (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
