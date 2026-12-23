@@ -9,17 +9,17 @@ Khóa luận đánh giá nhận dạng tiếng nói y tế theo giọng vùng mi
 - [Bảng thống kê hai bộ](docs/thong_ke_chi_tiet_hai_bo.md). Những con số được tính trên phiên bản dữ liệu ghi trong `results/tables/dataset_overview.json`.
 - Pilot **200 câu đầu VietMed-test**, PhoWhisper-small không tinh chỉnh: WER/CER gốc **15,06% / 8,38%**; WER/CER sau chuẩn hóa v0.1 **11,91% / 7,55%**. Mẫu chỉ có 5 mã người nói và 2 nhãn giọng, không đại diện toàn bộ test.
 - [Nhật ký thí nghiệm](results/experiments.csv), [cấu hình, chỉ số và log pilot](results/runs/E1-test-200-20261220/). Lần chạy ban đầu chưa có commit Git; cấu hình ghi hash của mã và quy tắc chuẩn hóa để đối chiếu. Dữ liệu huấn luyện của baseline cần kiểm tra trước khi khẳng định không có rò rỉ tập test.
-- Đây là kết quả thăm dò của 200 câu đầu, **không đại diện cho toàn bộ test và không dùng làm baseline toàn tập**. Thời gian 253,57 giây gồm cả bước nạp và chuẩn bị, không phải thời gian suy luận thuần. Xem [đối chiếu R1 với G2](docs/ra_soat_v1_r1_g2.md) để biết các giới hạn và đính chính.
+- Đây là kết quả thăm dò của 200 câu đầu, **không đại diện cho toàn bộ test và không dùng làm baseline toàn tập**. Thời gian 253,57 giây gồm cả bước nạp và chuẩn bị, không phải thời gian suy luận thuần. Xem [tổng quan tuần 1](docs/tuan_1/README.md) và [đối chiếu R1 với G2](docs/tuan_1/ra_soat_v1_r1_g2.md) để biết những việc còn thiếu và đính chính.
 
 ## Cấu trúc
 
 ```text
 configs/    Cấu hình thí nghiệm đã lưu
 data/       Hướng dẫn, script tải và danh sách thuật ngữ thử nghiệm
-docs/       Quy tắc đánh giá, thống kê và ghi chú phân tích lỗi
+docs/       Tài liệu dùng chung; tuan_1/ và tuan_2/ theo từng tuần
 notebooks/  Notebook thống kê và xem kết quả tuần 1
 results/    Nhật ký, cấu hình, log và kết quả tổng hợp
- scripts/    Mã chạy pilot, thống kê và xuất kết quả từng câu
+scripts/    Mã chạy pilot, thống kê và xuất kết quả từng câu
 src/        Chuẩn hóa văn bản và WER/CER dùng chung
 tests/      Kiểm thử các hàm đánh giá
 ```
