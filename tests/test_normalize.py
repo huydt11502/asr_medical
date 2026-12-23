@@ -7,5 +7,5 @@ def test_spaces():
     assert normalize("  a   b  ") == "a b"
 
 def test_nfc():
-    # "ệ" dạng tổ hợp và dạng dựng sẵn phải cho cùng kết quả
+    # Composed and decomposed forms must produce the same result.
     assert normalize("be\u0323\u0302nh") == normalize("bệnh")

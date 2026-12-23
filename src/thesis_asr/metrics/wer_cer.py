@@ -1,4 +1,4 @@
-"""WER/CER trên văn bản đã chuẩn hóa. WER tính theo token tách bởi khoảng trắng (âm tiết tiếng Việt)."""
+"""WER/CER using v0.1 by default; WER tokens are whitespace-separated syllables."""
 from typing import List
 import jiwer
 from thesis_asr.text.normalize import normalize

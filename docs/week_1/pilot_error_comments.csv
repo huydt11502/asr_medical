@@ -1,0 +1,21 @@
+id,comment
+utt_id_test_000182,Progesterone is recognized differently; an unk token appears at the start.
+utt_id_test_000195,Estrogen and progesterone are recognized differently.
+utt_id_test_000192,The opening and expressions of thanks differ; extra content is inserted.
+utt_id_test_000154,The implant phrase and following words differ.
+utt_id_test_000076,Some syllables of the venous thromboembolism phrase are substituted; the consultation phrase differs.
+utt_id_test_000179,Endometrial thickening and breast tumor differ in tone or syllables.
+utt_id_test_000046,The phrase about blood from the heart and the final words differ.
+utt_id_test_000190,Menstrual disorder terms and the IUD phrase differ.
+utt_id_test_000156,The menstruation term differs; a filler is inserted.
+utt_id_test_000059,Pulmonary embolism is recognized differently twice; the final phrase differs.
+utt_id_test_000101,The equipment and private-space phrases differ.
+utt_id_test_000003,The clinical-symptom phrase differs; an unk token is inserted.
+utt_id_test_000082,Oxygen has different spellings; words are inserted and omitted.
+utt_id_test_000146,The contraception and implant phrases differ.
+utt_id_test_000113,The opening differs and a filler is inserted.
+utt_id_test_000194,The contraceptive implant phrase differs.
+utt_id_test_000173,The end of the utterance is omitted or recognized differently.
+utt_id_test_000186,The contraceptive implant phrase differs.
+utt_id_test_000175,The middle-age phrase differs and an extra syllable is inserted.
+utt_id_test_000137,The opening and closing phrases differ.

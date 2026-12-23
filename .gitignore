@@ -1,4 +1,4 @@
-# dữ liệu và mô hình nặng
+# Large datasets and model weights
 data/raw/
 data/interim/
 data/processed/
@@ -14,22 +14,22 @@ data/manifests/
 *.pt
 checkpoints/
 results/runs/*/adapter/
-# transcript và dự đoán theo câu (lưu bên ngoài repo)
+# Transcripts and per-utterance predictions (keep outside the repository)
 predictions.json
 predictions*.jsonl
 worst20.json
 pred_transcripts*
-# bí mật
+# Secrets
 .env
 *.token
-# tài liệu tham khảo riêng
+# Private reference material
 template_asr/
 G1-11.12.26.docx
 G2-21.12.26.docx
 \[To-do] Central Vietnam Accent.pdf
 R1-*.docx
 R1-*.pdf
-# python / notebook
+# Python and notebooks
 __pycache__/
 .ipynb_checkpoints/
 *.egg-info/

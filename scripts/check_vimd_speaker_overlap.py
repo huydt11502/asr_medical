@@ -19,12 +19,12 @@ def main():
         if match:
             paths[match.group(1)].append((int(match.group(2)), int(match.group(3)), path))
     if set(paths) != {'train', 'valid', 'test'}:
-        raise RuntimeError('Thiếu tập train, valid hoặc test')
+        raise RuntimeError('Missing train, valid or test split')
     groups = {}
     for split, files in paths.items():
         expected = files[0][1]
         if {i for i, _, _ in files} != set(range(expected)) or any(n != expected for _, n, _ in files):
-            raise RuntimeError(f'Tập {split} chưa tải đủ file')
+            raise RuntimeError(f'The {split} split is missing files')
         ids = set()
         for _, _, path in sorted(files):
             for batch in pq.ParquetFile(path).iter_batches(batch_size=1024, columns=['speakerID']):

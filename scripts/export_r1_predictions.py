@@ -15,7 +15,7 @@ FIELDS = ["utterance_id", "text", "speaker_name", "accent", "rec_condition", "ic
 
 
 def combine(predictions, metadata):
-    """Ghép theo ID và kiểm tra câu chuẩn trước khi xuất."""
+    """Join by ID and verify the reference transcript before export."""
     if NORMALIZE_VERSION != "v0.1":
         raise ValueError("R1 requires normalization version v0.1")
     index = {}
@@ -54,7 +54,7 @@ def main():
         parser.error("Output containing transcripts must be outside the repository")
     predictions = json.loads(args.input.read_text(encoding="utf-8"))
     dataset = load_dataset("leduckhai/VietMed", revision=REVISION, split="test", cache_dir=str(args.cache))
-    # Không đọc hay giải mã audio: chỉ lấy các cột cần ghép.
+    # Read only the metadata columns; do not decode audio.
     rows = combine(predictions, dataset.select_columns(FIELDS))
     with args.output.open("x", encoding="utf-8", newline="\n") as target:
         for row in rows:

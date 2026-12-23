@@ -1,6 +1,6 @@
-"""Tải VietMed vào cache ngoài repo; đọc giấy phép trước khi sử dụng.
+"""Download VietMed to an external cache; review its license before use.
 
-Chạy: python data/download_vietmed.py --out /content/data/vietmed
+Usage: python data/download_vietmed.py --out /content/data/vietmed
 """
 import argparse
 from datasets import load_dataset

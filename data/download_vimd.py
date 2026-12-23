@@ -1,6 +1,6 @@
-"""Tải snapshot ViMD vào cache ngoài repo; đọc giấy phép CC BY-NC-ND trước.
+"""Download the ViMD snapshot to an external cache; review CC BY-NC-ND first.
 
-Chạy: python data/download_vimd.py --out /content/data/vimd
+Usage: python data/download_vimd.py --out /content/data/vimd
 """
 import argparse
 from huggingface_hub import snapshot_download

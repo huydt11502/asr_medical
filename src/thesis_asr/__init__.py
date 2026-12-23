@@ -1,1 +1,1 @@
-"""Gói code chính của khóa luận."""
+"""Core package for the ASR thesis."""

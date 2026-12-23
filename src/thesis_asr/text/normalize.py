@@ -1,7 +1,7 @@
-"""Quy tắc chuẩn hóa chữ (E0). MỖI CON SỐ WER PHẢI GHI NORMALIZE_VERSION.
+"""Text normalization (E0). Report NORMALIZE_VERSION with every WER value.
 
-v0.1: Unicode NFC, chữ thường, bỏ dấu câu, gộp khoảng trắng.
-TODO (tuần 4): chuẩn hóa số, đơn vị, viết tắt y khoa (cần Thầy chốt quy ước).
+v0.1: Unicode NFC, lowercasing, punctuation removal and whitespace collapse.
+Numbers, units and medical abbreviations are not normalized in this version.
 """
 import re
 import unicodedata

@@ -1,5 +1,5 @@
-# Pilot ban đầu dùng Python 3.12, torch 2.6.0+cu124 và GPU Tesla P40.
-# Cài bản PyTorch phù hợp với CUDA trước; xem README.
+# The pilot used Python 3.12, torch 2.6.0+cu124 and a Tesla P40 GPU.
+# Install the PyTorch build matching your CUDA setup first; see README.
 torch==2.6.0
 transformers==4.46.3
 datasets==3.6.0
