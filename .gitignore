@@ -16,6 +16,7 @@ checkpoints/
 results/runs/*/adapter/
 # transcript và dự đoán theo câu (lưu bên ngoài repo)
 predictions.json
+predictions*.jsonl
 worst20.json
 pred_transcripts*
 # bí mật
@@ -24,8 +25,10 @@ pred_transcripts*
 # tài liệu tham khảo riêng
 template_asr/
 G1-11.12.26.docx
+G2-21.12.26.docx
 \[To-do] Central Vietnam Accent.pdf
 R1-*.docx
+R1-*.pdf
 # python / notebook
 __pycache__/
 .ipynb_checkpoints/

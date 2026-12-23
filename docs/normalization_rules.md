@@ -2,7 +2,7 @@
 
 Phiên bản hiện tại: v0.1 (xem `src/thesis_asr/text/normalize.py`).
 - Unicode NFC, chữ thường, bỏ dấu câu, gộp khoảng trắng.
-- Chưa xử lý: số, ngày tháng, đơn vị, viết tắt y khoa (cần chốt với Thầy, tuần 4).
+- Chưa xử lý: số, ngày tháng, đơn vị, viết tắt y khoa. G2 yêu cầu xây dựng v0.2 trong tuần 2; quy tắc phải lấy từ train/dev, không dùng test để điều chỉnh.
 Mọi con số WER ghi kèm phiên bản này; chỉ so sánh các mô hình dưới cùng phiên bản.
 
 ## Nguồn và phạm vi
