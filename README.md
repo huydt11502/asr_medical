@@ -2,6 +2,8 @@
 
 Code and experiment records for evaluating Vietnamese medical ASR on VietMed and ViMD.
 
+For the complete list of runs, GPU, timings, commits and result locations, start with the [Experiment Overview](docs/experiment_overview.md).
+
 1. **Week 1:** [scope, dataset statistics and 200-utterance pilot](docs/week_1/results.md). Open [01 Dataset Overview](notebooks/01_dataset_overview.ipynb) and then [02 Pilot](notebooks/02_pilot_200.ipynb).
 2. **Week 2:** [three-model VietMed baseline and outstanding work](docs/week_2/results.md). Run code: [baseline_vietmed.py](scripts/baseline_vietmed.py).
 3. **Text evaluation:** [normalization versions and limitations](docs/normalization_rules.md). Version 0.1 is in `src/thesis_asr/text/normalize.py`; version 0.2 is in `src/thesis_asr/text/normalize_v02.py`.
