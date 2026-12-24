@@ -14,7 +14,9 @@ data/manifests/
 *.pt
 checkpoints/
 results/runs/*/adapter/
-# Transcripts and per-utterance predictions (keep outside the repository)
+# Local-only results may contain transcripts and per-utterance predictions.
+results/local/
+# Transcripts and per-utterance predictions
 predictions.json
 predictions*.jsonl
 worst20.json
