@@ -1,0 +1,14 @@
+﻿model,draft_category,occurrences_top30,top30_total,all_substitutions,top30_share_of_substitutions,status
+small,chưa chắc,134,541,6719,0.08051793421640124,nhãn nháp chưa được kiểm tay
+small,khác cách viết,69,541,6719,0.08051793421640124,nhãn nháp chưa được kiểm tay
+small,thuật ngữ,111,541,6719,0.08051793421640124,nhãn nháp chưa được kiểm tay
+small,từ thường,227,541,6719,0.08051793421640124,nhãn nháp chưa được kiểm tay
+medium,chưa chắc,132,524,5139,0.1019653629110722,nhãn nháp chưa được kiểm tay
+medium,khác cách viết,98,524,5139,0.1019653629110722,nhãn nháp chưa được kiểm tay
+medium,thuật ngữ,93,524,5139,0.1019653629110722,nhãn nháp chưa được kiểm tay
+medium,từ thường,201,524,5139,0.1019653629110722,nhãn nháp chưa được kiểm tay
+wav2vec2,chưa chắc,230,805,8171,0.09851915310243545,nhãn nháp chưa được kiểm tay
+wav2vec2,khác cách viết,174,805,8171,0.09851915310243545,nhãn nháp chưa được kiểm tay
+wav2vec2,thuật ngữ,190,805,8171,0.09851915310243545,nhãn nháp chưa được kiểm tay
+wav2vec2,tiếng đệm,20,805,8171,0.09851915310243545,nhãn nháp chưa được kiểm tay
+wav2vec2,từ thường,191,805,8171,0.09851915310243545,nhãn nháp chưa được kiểm tay

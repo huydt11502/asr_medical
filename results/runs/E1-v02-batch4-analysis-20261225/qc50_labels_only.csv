@@ -1,0 +1,51 @@
+﻿sample_number,model,draft_category,other_ai_qc_category,revised_draft_category,human_review_status
+1,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay
+2,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay
+3,wav2vec2,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+4,wav2vec2,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+5,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay
+6,small,từ thường,từ thường,từ thường,chưa kiểm tay
+7,small,từ thường,từ thường,từ thường,chưa kiểm tay
+8,wav2vec2,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+9,medium,từ thường,từ thường,từ thường,chưa kiểm tay
+10,small,chưa chắc,từ thường,chưa chắc,chưa kiểm tay
+11,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay
+12,wav2vec2,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+13,small,khác cách viết,khác cách viết,khác cách viết,chưa kiểm tay
+14,wav2vec2,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+15,medium,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+16,medium,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+17,small,từ thường,từ thường,chưa chắc,chưa kiểm tay
+18,wav2vec2,tiếng đệm,tiếng đệm,tiếng đệm,chưa kiểm tay
+19,small,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+20,wav2vec2,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+21,small,từ thường,từ thường,từ thường,chưa kiểm tay
+22,wav2vec2,thuật ngữ,khác cách viết,khác cách viết,chưa kiểm tay
+23,wav2vec2,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+24,medium,chưa chắc,thuật ngữ,chưa chắc,chưa kiểm tay
+25,medium,từ thường,từ thường,từ thường,chưa kiểm tay
+26,small,từ thường,từ thường,từ thường,chưa kiểm tay
+27,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay
+28,wav2vec2,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+29,medium,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+30,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay
+31,wav2vec2,thuật ngữ,thuật ngữ,thuật ngữ,chưa kiểm tay
+32,small,chưa chắc,từ thường,chưa chắc,chưa kiểm tay
+33,small,thuật ngữ,thuật ngữ,thuật ngữ,chưa kiểm tay
+34,wav2vec2,thuật ngữ,khác cách viết,khác cách viết,chưa kiểm tay
+35,small,từ thường,từ thường,từ thường,chưa kiểm tay
+36,medium,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+37,medium,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+38,medium,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+39,medium,thuật ngữ,thuật ngữ,thuật ngữ,chưa kiểm tay
+40,small,từ thường,từ thường,từ thường,chưa kiểm tay
+41,small,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+42,medium,thuật ngữ,thuật ngữ,thuật ngữ,chưa kiểm tay
+43,medium,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+44,small,từ thường,từ thường,từ thường,chưa kiểm tay
+45,medium,chưa chắc,từ thường,chưa chắc,chưa kiểm tay
+46,wav2vec2,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+47,medium,khác cách viết,khác cách viết,khác cách viết,chưa kiểm tay
+48,wav2vec2,chưa chắc,thuật ngữ,thuật ngữ,chưa kiểm tay
+49,small,chưa chắc,khác cách viết,khác cách viết,chưa kiểm tay
+50,wav2vec2,từ thường,từ thường,từ thường,chưa kiểm tay

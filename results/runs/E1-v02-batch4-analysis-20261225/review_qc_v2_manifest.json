@@ -1,0 +1,36 @@
+{
+  "status": "provisional AI-supported relabeling; no human validation",
+  "scope": "individual v0.2 substitution events from 30 most frequent pairs per model",
+  "warning": "The original sample informed the revisions and cannot independently validate these rules.",
+  "ai_qc_summary": {
+    "total": 50,
+    "previously_assigned": 26,
+    "assigned_agreed": 24,
+    "assigned_changed": 2,
+    "previously_uncertain": 24,
+    "ai_category_counts": {
+      "khác cách viết": 15,
+      "thuật ngữ": 14,
+      "tiếng đệm": 1,
+      "từ thường": 20
+    },
+    "reviewer": "second AI; not human verified"
+  },
+  "labels_use_audio": false,
+  "normalization_changed": false,
+  "baseline_metrics_changed": false,
+  "qc_file_sha256": "d8ae6b521b381ada786b1ebc437451558f345491dfe7779db5076c21a6bb32b2",
+  "draft_manifest_sha256": "9bdcddbfd381b6c5c299b4357fe7ac1bc0621e0ef116a5b00b7beab65bbca24c",
+  "script_sha256": "1f54e817393fd8137620d5a80ef53ff08d3d384175722d0452f83a77b584e219",
+  "rules_sha256": "d74289c84d5e5653150f873b600035a0e83e196f85e6f9e25d1ccaeceea674b2",
+  "sample_count": 50,
+  "holdout_count": 50,
+  "holdout_seed": 20261228,
+  "holdout_method": "uniform sample without replacement excluding the first AI QC sample",
+  "input_events": {
+    "small": 541,
+    "medium": 524,
+    "wav2vec2": 805
+  },
+  "python": "3.13.0"
+}

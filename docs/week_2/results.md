@@ -8,7 +8,40 @@ The instructor's G2 document is maintained separately and is not committed to th
 | wav2vec2-base-vi-vlsp2020 | 20.60% | 12.62% | 20.42% | 12.44% |
 | PhoWhisper-medium | 21.21% | 14.71% | 17.77% | 13.86% |
 
-These are corpus-level rates under the documented [v0.2 rules](../normalization_rules.md). Confidence intervals, MTER and ViMD baseline results are not yet available. Test results must not be used to choose normalization rules or tune the models.
+These are corpus-level rates under the documented [v0.2 rules](../normalization_rules.md). Confidence intervals and full-test error screening are documented below. MTER and ViMD baseline results are not yet available. Test results must not be used to choose normalization rules or tune the models.
+
+## Speaker-bootstrap confidence intervals and error analysis
+
+The batch-4 predictions contain 3,437 utterances and 27 distinct speaker IDs. We resampled speaker IDs with replacement 10,000 times (NumPy seed `20261225`) and pooled edit counts and reference units within each resample; the 2.5th and 97.5th percentiles form the 95% interval. The same speaker resamples were used across models. These intervals reflect the available speaker IDs and depend on treating them as independent clusters; accent, recording condition and speaker can be confounded. The known 49-second reference mismatch remains included, as in the original baseline.
+
+| Model | WER v0.2 (95% CI) | CER v0.2 (95% CI) | Substitutions / deletions / insertions, v0.2 words |
+| --- | --- | --- | --- |
+| PhoWhisper-small | 18.69% (14.98–22.32%) | 13.71% (10.74–16.70%) | 6,719 / 3,177 / 4,590 |
+| wav2vec2 | 20.42% (16.51–24.07%) | 12.44% (9.61–15.30%) | 8,171 / 2,486 / 5,167 |
+| PhoWhisper-medium | 17.77% (14.36–21.05%) | 13.86% (11.13–16.54%) | 5,139 / 3,976 / 4,654 |
+
+Paired speaker bootstrap for medium minus small gives a v0.2 WER difference of −0.93 percentage points (95% CI −1.89 to +0.27 percentage points); this interval includes zero and does not establish a difference under this analysis. The [full intervals](../../results/runs/E1-v02-batch4-analysis-20261225/confidence_intervals.csv) include raw and normalized WER/CER; [paired differences](../../results/runs/E1-v02-batch4-analysis-20261225/paired_small_medium.csv), [edit counts](../../results/runs/E1-v02-batch4-analysis-20261225/edit_counts.csv), [screening counts](../../results/runs/E1-v02-batch4-analysis-20261225/screening_counts.csv) and [method and hashes](../../results/runs/E1-v02-batch4-analysis-20261225/manifest.json) are recorded separately. WER uses whitespace-separated units; CER includes spaces, following the saved jiwer calculation.
+
+For v0.2 word-level analysis, the screening rules flag output at least twice the reference length or an immediately repeated three-word sequence. The union contains 13, 20 and 10 sentences for small, medium and wav2vec2 respectively. These are **candidates**, not confirmed hallucinations; 25 distinct IDs appear across models, including the 49-second reference mismatch.
+
+### Provisional error review
+
+An AI-assisted, rule-based draft classifies individual occurrences of the 30 most frequent substitution pairs per model. The first 50-event sample (seed `20261227`) was reviewed by a second AI, not by a human, and informed revised conservative rules. Of 26 initially assigned labels, the second AI agreed with 24 and proposed changing two; it also proposed labels for 24 previously uncertain rows. The [50-row QC label summary](../../results/runs/E1-v02-batch4-analysis-20261225/qc50_labels_only.csv) contains no transcript or dataset ID. This is AI-to-AI agreement, not human-validated accuracy. For example, the alignments for `canxi → can xi` and `vitamin d → vi ta min đê` include insertions as well as substitutions; they do not prove that the audio was recognized correctly. `implant → im lan` remains uncertain. Medical labels have not been verified against VietMed-NER.
+
+| Draft category within top 30 substitution pairs | Small | Medium | wav2vec2 |
+| --- | ---: | ---: | ---: |
+| General word | 227 | 201 | 191 |
+| Medical term | 111 | 93 | 190 |
+| Different written form | 69 | 98 | 174 |
+| Filler | 0 | 0 | 20 |
+| Uncertain | 134 | 132 | 230 |
+| **Total** | **541** | **524** | **805** |
+
+These [draft counts](../../results/runs/E1-v02-batch4-analysis-20261225/draft_top30_category_counts_qc_v2.csv) cover 8.05%, 10.20% and 9.85% of substitution events for small, medium and wav2vec2 respectively; they are not counts for all errors. Human review remains outstanding. The original 50 events informed the rules, so a separate, non-overlapping 50-event sample (seed `20261228`) is available for review. The Git-ignored `results/local/error_analysis/review/` contains the current drafts, both QC comparison and holdout, and the listening queue. `results/local/error_analysis/sources/` retains the original AI QC and intermediate inputs for reproducibility.
+
+In the 3,437 batch-4 predictions, normalized `unk` appears in 298 small, 295 medium and 89 wav2vec2 sentences ([counts](../../results/runs/E1-v02-batch4-analysis-20261225/unk_counts_batch4.csv)). Small and medium contain literal `unk` in raw text; wav2vec2 contains `<unk>`, which punctuation normalization turns into `unk`. The wav2vec2 decoder retains special tokens by default; the origin of individual occurrences, especially Whisper's literal `unk`, remains unverified. Do not remove the marker or alter reported scores based on test observations. The [preparation](../../scripts/draft_error_review.py), [revision](../../scripts/revise_error_review.py) and [manifest](../../results/runs/E1-v02-batch4-analysis-20261225/review_qc_v2_manifest.json) document the review.
+
+Reproduce the analysis, with dependencies installed, by running `python scripts/analyze_vietmed.py --input-root results/local/batch4 --summary-dir <new-summary-dir> --private-dir <new-ignored-or-external-dir>`. [Analysis code](../../scripts/analyze_vietmed.py) and [metric functions](../../src/thesis_asr/metrics/analysis.py) do not rerun inference. The code validates IDs, references and normalization, records input hashes, and refuses to overwrite output directories.
 
 ## Supplementary batch-size comparison
 

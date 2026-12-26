@@ -1,0 +1,4 @@
+﻿model,utterances,prediction_raw_marker_rows,prediction_raw_marker_occurrences,prediction_raw_plain_unk_rows,prediction_normalized_unk_rows,prediction_normalized_unk_occurrences,reference_normalized_unk_rows
+small,3437,0,0,298,298,300,0
+medium,3437,0,0,295,295,297,0
+wav2vec2,3437,89,90,0,89,90,0

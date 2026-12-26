@@ -1,0 +1,4 @@
+model,length_at_least_twice,adjacent_repeated_trigram,either_flag
+small,3,11,13
+medium,7,14,20
+wav2vec2,2,8,10
