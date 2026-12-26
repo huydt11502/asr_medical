@@ -4,7 +4,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from scripts.analyze_vietmed import DATA_REVISION, validate_config
+from scripts.evaluation.analyze_vietmed import DATA_REVISION, validate_config
 from thesis_asr.metrics.analysis import (bootstrap_rates, counts, has_adjacent_repeated_ngram,
                                         percentile_interval, rate, substitution_pairs)
 

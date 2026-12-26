@@ -1,8 +1,8 @@
 import pytest
 
-from scripts.revise_error_review import (count_unk, event_key, holdout_sample, public_qc_labels,
-                                         summarize_ai_qc, validate_qc)
-from thesis_asr.metrics.review_labels_v2 import revised_label
+from scripts.evaluation.review import (count_unk, event_key, holdout_sample, public_qc_labels,
+                                       summarize_ai_qc, validate_qc)
+from thesis_asr.metrics.review_rules import revised_label
 
 
 def event(reference, prediction, ref_index, pred_index, old="chưa chắc"):

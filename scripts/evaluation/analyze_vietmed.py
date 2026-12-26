@@ -14,7 +14,7 @@ import jiwer
 import numpy as np
 import rapidfuzz
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from thesis_asr.metrics.analysis import (bootstrap_rates, counts, has_adjacent_repeated_ngram,
                                         percentile_interval, rate, substitution_pairs)
@@ -175,12 +175,16 @@ def main():
                 "rapidfuzz": rapidfuzz.__version__, "numpy": np.__version__}
 
     args.summary_dir.mkdir(parents=True)
+    tables_dir = args.summary_dir / "tables"
+    metadata_dir = args.summary_dir / "metadata"
+    tables_dir.mkdir()
+    metadata_dir.mkdir()
     args.private_dir.mkdir(parents=True)
-    write_csv(args.summary_dir / "confidence_intervals.csv", summary)
-    write_csv(args.summary_dir / "paired_small_medium.csv", paired)
-    write_csv(args.summary_dir / "edit_counts.csv", edit_summary)
-    write_csv(args.summary_dir / "screening_counts.csv", flags)
-    (args.summary_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    write_csv(tables_dir / "confidence_intervals.csv", summary)
+    write_csv(tables_dir / "paired_small_medium.csv", paired)
+    write_csv(tables_dir / "edit_counts.csv", edit_summary)
+    write_csv(tables_dir / "screening_counts.csv", flags)
+    (metadata_dir / "analysis.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     for model in MODELS:
         write_csv(args.private_dir / f"{model}_top30_substitutions.csv", details[model]["top_substitutions"])
         if details[model]["candidates"]:

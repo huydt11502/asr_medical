@@ -1,7 +1,7 @@
 from collections import Counter
 
-from scripts.draft_error_review import extract_occurrences, listening_queue
-from thesis_asr.metrics.draft_labels import draft_label
+from scripts.evaluation.review import extract_occurrences, listening_queue
+from thesis_asr.metrics.review_rules import draft_label
 
 
 def test_context_changes_label_for_same_substitution():
