@@ -1,0 +1,232 @@
+﻿{
+  "dataset": "vimd",
+  "revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398",
+  "duration_method": "prior dataset_overview.json full scan: audio header frames/sample rate; region row counts, split counts and speaker totals revalidated",
+  "speaker_method": "distinct nonempty speaker IDs; ID equality is not proof of individual identity",
+  "splits": {
+    "train": {
+      "utterances": 15023,
+      "speakers": 10291,
+      "missing_speaker": 0,
+      "duration_missing": 0,
+      "hours": 81.42912087214943,
+      "min_seconds": 1.0539909297052155,
+      "mean_seconds": 19.513068970228264,
+      "max_seconds": 35.284013605442176,
+      "over_30_seconds": null
+    },
+    "valid": {
+      "utterances": 1900,
+      "speakers": 1320,
+      "missing_speaker": 0,
+      "duration_missing": 0,
+      "hours": 10.261993496433314,
+      "min_seconds": 1.301156462585034,
+      "mean_seconds": 19.443777151136768,
+      "max_seconds": 31.834,
+      "over_30_seconds": null
+    },
+    "test": {
+      "utterances": 2026,
+      "speakers": 1344,
+      "missing_speaker": 0,
+      "duration_missing": 0,
+      "hours": 10.872354806862527,
+      "min_seconds": 2.5360090702947846,
+      "mean_seconds": 19.319090476162494,
+      "max_seconds": 32.03299319727891,
+      "over_30_seconds": null
+    },
+    "total": {
+      "utterances": 18949,
+      "speakers": 12953,
+      "missing_speaker": 0,
+      "duration_missing": 0,
+      "hours": 102.56346917544543,
+      "min_seconds": 1.0539909297052155,
+      "mean_seconds": 19.48538123550606,
+      "max_seconds": 35.284013605442176,
+      "over_30_seconds": null
+    }
+  },
+  "speaker_id_overlap": {
+    "train_valid": 0,
+    "train_test": 0,
+    "valid_test": 2
+  },
+  "overlap_metadata": {
+    "train_valid": {
+      "same_region_and_province_sets": 0,
+      "different_region_or_province_sets": 0
+    },
+    "train_test": {
+      "same_region_and_province_sets": 0,
+      "different_region_or_province_sets": 0
+    },
+    "valid_test": {
+      "same_region_and_province_sets": 2,
+      "different_region_or_province_sets": 0
+    }
+  },
+  "tables": {
+    "region": [
+      {
+        "split": "test",
+        "utterances": 623,
+        "speakers": 444,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 3.287997051130637,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "Central"
+      },
+      {
+        "split": "total",
+        "utterances": 5930,
+        "speakers": 4073,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 31.468540989504593,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "Central"
+      },
+      {
+        "split": "train",
+        "utterances": 4705,
+        "speakers": 3197,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 24.975568086183568,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "Central"
+      },
+      {
+        "split": "valid",
+        "utterances": 602,
+        "speakers": 434,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 3.2049758521904086,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "Central"
+      },
+      {
+        "split": "test",
+        "utterances": 783,
+        "speakers": 528,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 4.243328472537161,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "North"
+      },
+      {
+        "split": "total",
+        "utterances": 7448,
+        "speakers": 5411,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 40.590291753590435,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "North"
+      },
+      {
+        "split": "train",
+        "utterances": 5913,
+        "speakers": 4339,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 32.26963480914593,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "North"
+      },
+      {
+        "split": "valid",
+        "utterances": 752,
+        "speakers": 544,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 4.077328471907282,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "North"
+      },
+      {
+        "split": "test",
+        "utterances": 620,
+        "speakers": 372,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 3.3410292831947594,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "South"
+      },
+      {
+        "split": "total",
+        "utterances": 5571,
+        "speakers": 3469,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 30.504636432350818,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "South"
+      },
+      {
+        "split": "train",
+        "utterances": 4405,
+        "speakers": 2755,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 24.18391797682046,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "South"
+      },
+      {
+        "split": "valid",
+        "utterances": 546,
+        "speakers": 342,
+        "missing_speaker": 0,
+        "duration_missing": 0,
+        "hours": 2.9796891723356027,
+        "min_seconds": null,
+        "mean_seconds": null,
+        "max_seconds": null,
+        "over_30_seconds": null,
+        "group": "South"
+      }
+    ]
+  },
+  "duration_source": "results/tables/dataset_overview.json"
+}

@@ -1,0 +1,28 @@
+﻿{
+  "train": {
+    "rows": 15023,
+    "over_30_seconds": 445,
+    "missing_duration": 0,
+    "max_seconds": 35.284013605442176
+  },
+  "valid": {
+    "rows": 1900,
+    "over_30_seconds": 61,
+    "missing_duration": 0,
+    "max_seconds": 31.834
+  },
+  "test": {
+    "rows": 2026,
+    "over_30_seconds": 64,
+    "missing_duration": 0,
+    "max_seconds": 32.03299319727891
+  },
+  "total": {
+    "rows": 18949,
+    "over_30_seconds": 570,
+    "missing_duration": 0,
+    "max_seconds": 35.284013605442176
+  },
+  "method": "audio header frames/sample rate; strictly greater than 30 seconds",
+  "revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398"
+}

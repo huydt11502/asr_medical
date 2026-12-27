@@ -16,6 +16,9 @@ checkpoints/
 results/runs/*/adapter/
 # Local-only results may contain transcripts and per-utterance predictions.
 results/local/
+# Local VietMed-NER exports contain source text, labels, and audio.
+results/vietmed_ner_test.csv
+results/vietmed_ner_validation.csv
 # Transcripts and per-utterance predictions
 predictions.json
 predictions*.jsonl

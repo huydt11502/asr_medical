@@ -92,6 +92,10 @@ python scripts/baseline_vietmed.py --model small --split test --batch-size 4 \
 
 The model is loaded from the default Hugging Face revision; compare `model_revision` and code hashes with the recorded run before claiming identical settings. Obtain access for each PhoWhisper model. Use dev for experiments and setup, not test.
 
-**Outstanding for G2:** balanced ViMD subset and baseline; dataset cross-tabulations and confidence intervals; VietMed-NER alignment and MTER.
+## Dataset profile
+
+The [dataset profile](dataset_profile.md) contains cross-tabulations, speaker-ID overlap, duration, licenses and the balanced ViMD-test subset. ViMD min/mean/max reuse the earlier audio-header scan; the count of clips above 30 seconds is independently audited there.
+
+**Outstanding for G2:** ViMD baseline; VietMed-NER alignment and official MTER.
 
 **Optional later cleanup:** group the older root scripts by data statistics, pilot and baseline. Before moving them, update notebook/documentation paths and verify historical run provenance. They remain unchanged for now.

@@ -1,0 +1,30 @@
+﻿{
+  "dataset": "nguyendv02/ViMD_Dataset",
+  "revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398",
+  "split": "test",
+  "seed": 20261227,
+  "id_field": "filename",
+  "candidate_test_rows": 2026,
+  "rule": "Exclude test speaker IDs seen in train or valid. Select the maximum equal number of unique speakers per region, one clip per speaker. Rank speakers and clips by SHA-256 of seed/purpose/region/speaker/clip as implemented in script.",
+  "balance": "Equal utterance counts and distinct speaker counts; not guaranteed equal duration or province distribution.",
+  "selection_uses": [
+    "split",
+    "filename",
+    "region",
+    "speakerID"
+  ],
+  "stats": {
+    "eligible_speaker_ids_per_region": {
+      "North": 528,
+      "Central": 442,
+      "South": 372
+    },
+    "excluded_test_utterances_by_region": {
+      "North": 0,
+      "Central": 3,
+      "South": 0
+    },
+    "per_region": 372,
+    "total": 1116
+  }
+}
