@@ -1,0 +1,187 @@
+{
+  "dataset": {
+    "ner_repository": "leduckhai/VietMed-NER",
+    "ner_revision": "e3d0393c733858402a7c04228f45d351d2ce6d8f",
+    "vietmed_revision_declared": "3cec171fa8653db0549783a47268f8680014df84",
+    "ner_rows": {
+      "train": 4616,
+      "validation": 1154,
+      "test": 3497
+    },
+    "ner_columns": {
+      "train": [
+        "words",
+        "tags",
+        "labels",
+        "text",
+        "audio",
+        "duration"
+      ],
+      "validation": [
+        "words",
+        "tags",
+        "labels",
+        "text",
+        "audio",
+        "duration"
+      ],
+      "test": [
+        "words",
+        "tags",
+        "labels",
+        "text",
+        "audio",
+        "duration"
+      ]
+    },
+    "vietmed_test_rows": 3437,
+    "vietmed_test_arrow_sha256": "e344361846b437392dd0d542e00546493068a4df33a46023d7c80765c452c25a",
+    "ner_file_sha256": {
+      "data/train-00000-of-00001.parquet": "5d04692de75257c5392ad7a1b4cc4fbdd078f4b454719dbae46b89d284452a3c",
+      "data/validation-00000-of-00001.parquet": "bf1caebca2d49d6f2fb91bfb7297d32b083be87a31fb64cadf05b6eadcbd80ed",
+      "data/test-00000-of-00001.parquet": "fd9c5e5778ded8d01512e1acf19c4e75a788c861d43299683e16d13a2b05228a"
+    }
+  },
+  "id_join": {
+    "possible": false,
+    "reason": "NER parquet lacks a shared utterance ID; row index is not an ID"
+  },
+  "text_raw_exact": {
+    "by_ner_split": {
+      "train": {
+        "l_rows_with_match": 0,
+        "l_rows_one_to_one_by_text": 0,
+        "l_rows_ambiguous_by_text": 0
+      },
+      "validation": {
+        "l_rows_with_match": 0,
+        "l_rows_one_to_one_by_text": 0,
+        "l_rows_ambiguous_by_text": 0
+      },
+      "test": {
+        "l_rows_with_match": 1080,
+        "l_rows_one_to_one_by_text": 1080,
+        "l_rows_ambiguous_by_text": 0
+      }
+    },
+    "l_rows_with_any_match": 1080,
+    "l_rows_with_multiple_ner_candidates": 0,
+    "l_rows_with_duplicate_text_in_l_test": 0
+  },
+  "text_v02_exact": {
+    "by_ner_split": {
+      "train": {
+        "l_rows_with_match": 0,
+        "l_rows_one_to_one_by_text": 0,
+        "l_rows_ambiguous_by_text": 0
+      },
+      "validation": {
+        "l_rows_with_match": 0,
+        "l_rows_one_to_one_by_text": 0,
+        "l_rows_ambiguous_by_text": 0
+      },
+      "test": {
+        "l_rows_with_match": 1084,
+        "l_rows_one_to_one_by_text": 1084,
+        "l_rows_ambiguous_by_text": 0
+      }
+    },
+    "l_rows_with_any_match": 1084,
+    "l_rows_with_multiple_ner_candidates": 0,
+    "l_rows_with_duplicate_text_in_l_test": 0
+  },
+  "test_cross_method_coverage": {
+    "denominator_l_test": 3437,
+    "audio_matched": 3247,
+    "normalized_text_matched": 1084,
+    "both_audio_and_text": 1074,
+    "audio_only": 2173,
+    "text_only": 10,
+    "audio_or_normalized_text": 3257,
+    "fuzzy_candidates_without_audio_or_exact_text": 154,
+    "no_audio_exact_text_or_fuzzy_candidate": 26,
+    "interpretation": "Union of evidence only; ambiguous audio and fuzzy candidates require review."
+  },
+  "audio_comparison": {
+    "method": "same decoded sample rate, dimensions and length; 64 anchors then all samples",
+    "max_absolute_sample_difference": 0.0001,
+    "minimum_rms": 0.0001,
+    "limitations": "Exact clip boundaries required; missing, silent, re-cut or differently processed audio may not match.",
+    "l_audio_status": {
+      "readable_non_silent": 3437
+    },
+    "ner_audio_status": {
+      "train": {
+        "readable_non_silent": 4535,
+        "missing_audio": 81
+      },
+      "validation": {
+        "readable_non_silent": 1140,
+        "missing_audio": 14
+      },
+      "test": {
+        "readable_non_silent": 3435,
+        "missing_audio": 62
+      }
+    },
+    "by_ner_split": {
+      "train": {
+        "matching_pairs": 0,
+        "matched_l_test_rows": 0,
+        "one_to_one_across_all_splits": 0,
+        "matched_l_rows_normalized_text_equal": 0,
+        "matched_l_rows_normalized_text_different": 0
+      },
+      "validation": {
+        "matching_pairs": 0,
+        "matched_l_test_rows": 0,
+        "one_to_one_across_all_splits": 0,
+        "matched_l_rows_normalized_text_equal": 0,
+        "matched_l_rows_normalized_text_different": 0
+      },
+      "test": {
+        "matching_pairs": 3248,
+        "matched_l_test_rows": 3247,
+        "one_to_one_across_all_splits": 3246,
+        "matched_l_rows_normalized_text_equal": 1074,
+        "matched_l_rows_normalized_text_different": 2173
+      }
+    }
+  },
+  "fuzzy_text_screening": {
+    "similarity": "rapidfuzz.fuzz.ratio on v0.2 text",
+    "threshold": 90.0,
+    "duration_tolerance_seconds": 1.0,
+    "missing_duration": "included",
+    "test_scope": "L rows without exact normalized NER-test text match",
+    "train_dev_scope": "all VietMed-test rows; exact normalized text excluded",
+    "status": "unverified candidates, not confirmed matches or leakage",
+    "by_ner_split": {
+      "train": {
+        "candidate_pairs": 0,
+        "distinct_l_test_rows": 0
+      },
+      "validation": {
+        "candidate_pairs": 0,
+        "distinct_l_test_rows": 0
+      },
+      "test": {
+        "candidate_pairs": 2009,
+        "distinct_l_test_rows": 2003
+      }
+    }
+  },
+  "normalization": {
+    "version": "v0.2",
+    "sha256": "177683bfbd5ee375725d4b806cf6b98974bf64ff43e0ddbb8f12041e66d05227",
+    "base_sha256": "38ecae1b74871109797cb6557b9feba59219e246ea7324fee35791678fbdd122"
+  },
+  "software": {
+    "python": "3.13.0",
+    "numpy": "2.1.3",
+    "pyarrow": "21.0.0",
+    "rapidfuzz": "3.14.7",
+    "soundfile": "0.12.1"
+  },
+  "script_sha256": "6ba2cc710b2a8290977e6617dd354552dd0b9e8543d7010e328fbbd2065473eb"
+}

@@ -1,0 +1,417 @@
+{
+  "status": "exploratory; not full-test MTER; no manual validation; missing-label policy undecided",
+  "counts": {
+    "valid_unique_sentence_pairs": 3427,
+    "source_medical_spans": 4762,
+    "untransferable_medical_spans": 1062,
+    "whole_sentence_sentences_scored": 2157,
+    "whole_sentence_spans_scored": 3700,
+    "common_block_sentences_scored": 2131,
+    "common_block_spans_scored": 3640,
+    "sentences_with_untransferable_spans": 612,
+    "invalid_bio": 6,
+    "sentences_without_source_medical_spans": 1110,
+    "multiple_candidates": 1,
+    "no_candidate": 3
+  },
+  "metrics": {
+    "common_block": {
+      "small": {
+        "wrong": 1149,
+        "total": 3640,
+        "mter": 0.31565934065934065
+      },
+      "medium": {
+        "wrong": 952,
+        "total": 3640,
+        "mter": 0.26153846153846155
+      },
+      "wav2vec2": {
+        "wrong": 1544,
+        "total": 3640,
+        "mter": 0.42417582417582417
+      }
+    },
+    "whole_sentence": {
+      "small": {
+        "wrong": 1177,
+        "total": 3700,
+        "mter": 0.31810810810810813
+      },
+      "medium": {
+        "wrong": 984,
+        "total": 3700,
+        "mter": 0.26594594594594595
+      },
+      "wav2vec2": {
+        "wrong": 1580,
+        "total": 3700,
+        "mter": 0.42702702702702705
+      }
+    }
+  },
+  "by_entity_type": [
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "DIAGNOSTICS",
+      "wrong": 49,
+      "total": 231
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "DISEASESYMTOM",
+      "wrong": 292,
+      "total": 1166
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "DRUGCHEMICAL",
+      "wrong": 155,
+      "total": 485
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "MEDDEVICETECHNIQUE",
+      "wrong": 145,
+      "total": 507
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "ORGAN",
+      "wrong": 199,
+      "total": 834
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "PREVENTIVEMED",
+      "wrong": 7,
+      "total": 14
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "SURGERY",
+      "wrong": 89,
+      "total": 218
+    },
+    {
+      "method": "common_block",
+      "model": "medium",
+      "entity_type": "TREATMENT",
+      "wrong": 16,
+      "total": 185
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "DIAGNOSTICS",
+      "wrong": 61,
+      "total": 231
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "DISEASESYMTOM",
+      "wrong": 357,
+      "total": 1166
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "DRUGCHEMICAL",
+      "wrong": 178,
+      "total": 485
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "MEDDEVICETECHNIQUE",
+      "wrong": 167,
+      "total": 507
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "ORGAN",
+      "wrong": 256,
+      "total": 834
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "PREVENTIVEMED",
+      "wrong": 9,
+      "total": 14
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "SURGERY",
+      "wrong": 101,
+      "total": 218
+    },
+    {
+      "method": "common_block",
+      "model": "small",
+      "entity_type": "TREATMENT",
+      "wrong": 20,
+      "total": 185
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "DIAGNOSTICS",
+      "wrong": 51,
+      "total": 231
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "DISEASESYMTOM",
+      "wrong": 489,
+      "total": 1166
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "DRUGCHEMICAL",
+      "wrong": 315,
+      "total": 485
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "MEDDEVICETECHNIQUE",
+      "wrong": 226,
+      "total": 507
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "ORGAN",
+      "wrong": 314,
+      "total": 834
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "PREVENTIVEMED",
+      "wrong": 12,
+      "total": 14
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "SURGERY",
+      "wrong": 113,
+      "total": 218
+    },
+    {
+      "method": "common_block",
+      "model": "wav2vec2",
+      "entity_type": "TREATMENT",
+      "wrong": 24,
+      "total": 185
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "DIAGNOSTICS",
+      "wrong": 51,
+      "total": 236
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "DISEASESYMTOM",
+      "wrong": 301,
+      "total": 1182
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "DRUGCHEMICAL",
+      "wrong": 163,
+      "total": 502
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "MEDDEVICETECHNIQUE",
+      "wrong": 149,
+      "total": 514
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "ORGAN",
+      "wrong": 207,
+      "total": 847
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "PREVENTIVEMED",
+      "wrong": 7,
+      "total": 14
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "SURGERY",
+      "wrong": 89,
+      "total": 218
+    },
+    {
+      "method": "whole_sentence",
+      "model": "medium",
+      "entity_type": "TREATMENT",
+      "wrong": 17,
+      "total": 187
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "DIAGNOSTICS",
+      "wrong": 64,
+      "total": 236
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "DISEASESYMTOM",
+      "wrong": 365,
+      "total": 1182
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "DRUGCHEMICAL",
+      "wrong": 186,
+      "total": 502
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "MEDDEVICETECHNIQUE",
+      "wrong": 171,
+      "total": 514
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "ORGAN",
+      "wrong": 261,
+      "total": 847
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "PREVENTIVEMED",
+      "wrong": 9,
+      "total": 14
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "SURGERY",
+      "wrong": 101,
+      "total": 218
+    },
+    {
+      "method": "whole_sentence",
+      "model": "small",
+      "entity_type": "TREATMENT",
+      "wrong": 20,
+      "total": 187
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "DIAGNOSTICS",
+      "wrong": 51,
+      "total": 236
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "DISEASESYMTOM",
+      "wrong": 500,
+      "total": 1182
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "DRUGCHEMICAL",
+      "wrong": 328,
+      "total": 502
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "MEDDEVICETECHNIQUE",
+      "wrong": 230,
+      "total": 514
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "ORGAN",
+      "wrong": 322,
+      "total": 847
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "PREVENTIVEMED",
+      "wrong": 12,
+      "total": 14
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "SURGERY",
+      "wrong": 113,
+      "total": 218
+    },
+    {
+      "method": "whole_sentence",
+      "model": "wav2vec2",
+      "entity_type": "TREATMENT",
+      "wrong": 24,
+      "total": 187
+    }
+  ],
+  "methods": {
+    "common_block": "unique longest exact equal NER/L block; project its hypothesis using full alignment, exclude boundary insertions, re-align cropped block; only complete unique spans",
+    "whole_sentence": "full L reference/hypothesis alignment; all complete unique spans in equal blocks"
+  },
+  "scoring": "v0.2; jiwer word alignment; all span tokens equal; no insertion strictly inside span",
+  "limitations": [
+    "Audio-correlation candidates are exploratory and were selected after inspecting mismatches.",
+    "Equal-token alignment may not recover gold labels; unmatched and missing annotations are not scored.",
+    "The longest equal block is one explicit crop protocol, not an instructor-approved requirement.",
+    "The cropped hypothesis is projected from full-sentence alignment; boundary insertions are excluded.",
+    "Extra medical terms, region breakdown, confidence intervals and 30-term human review are not complete."
+  ],
+  "sample_seed": 20261227,
+  "input_sha256": {
+    "ner": "fd9c5e5778ded8d01512e1acf19c4e75a788c861d43299683e16d13a2b05228a",
+    "vietmed_test": "e344361846b437392dd0d542e00546493068a4df33a46023d7c80765c452c25a",
+    "audio_matches": "d621bbad491557439e2b0389e7e1d635a45f04cdc523cf1c93cc686c6adbdf08",
+    "correlation_candidates": "1a620a3e8b2e9f8704f1019b3b776c530a30ccdd5aede9658ef60f380f5537f1",
+    "small": "0b07d5d06ebc6b15a1579bb08ee9b99da4cab9c4003332da172902f12eaa1ad9",
+    "medium": "e8cbf29c2f02c275929ace4b011461b7ecbe20cf6c341b934676a3d75c0e64b7",
+    "wav2vec2": "010adcab30f3d4f436ebf9089c6cf87e45972a63c75810c9399be5801655d0d2"
+  },
+  "code_sha256": "869cc36d26e8ae8153bffe6592e566b4060876b4ef9892ec99c1db7d8335d0e4",
+  "jiwer_version": "4.0.0",
+  "normalize_v02_sha256": "177683bfbd5ee375725d4b806cf6b98974bf64ff43e0ddbb8f12041e66d05227",
+  "normalize_v01_sha256": "38ecae1b74871109797cb6557b9feba59219e246ea7324fee35791678fbdd122"
+}
