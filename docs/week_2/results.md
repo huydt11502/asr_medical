@@ -8,7 +8,28 @@ The instructor's G2 document is maintained separately and is not committed to th
 | wav2vec2-base-vi-vlsp2020 | 20.60% | 12.62% | 20.42% | 12.44% |
 | PhoWhisper-medium | 21.21% | 14.71% | 17.77% | 13.86% |
 
-These are corpus-level rates under the documented [v0.2 rules](../normalization_rules.md). Confidence intervals and full-test error screening are documented below. MTER and ViMD baseline results are not yet available. Test results must not be used to choose normalization rules or tune the models.
+These are corpus-level rates under the documented [v0.2 rules](../normalization_rules.md). Confidence intervals and full-test error screening are documented below. Exploratory MTER and the ViMD subset baseline are documented separately below. Test results must not be used to choose normalization rules or tune the models.
+
+## ViMD balanced test subset baseline
+
+On 28 December 2026, the three models were evaluated on the frozen [balanced subset](../../results/tables/vimd_test_balanced_manifest.json): 1,116 test clips, 372 distinct speakers and clips per region. This is a subset, not the full ViMD test set. All runs used Tesla P40, FP32, batch 4, 16 kHz audio, v0.2 normalization and the same decoding and chunking rules as the VietMed baseline. No fine-tuning was performed.
+
+| Model | Raw WER / CER | v0.2 WER / CER | North WER / CER v0.2 | Central WER / CER v0.2 | South WER / CER v0.2 | Inference RTF |
+| --- | --- | --- | --- | --- | --- | ---: |
+| PhoWhisper-small | 23.93% / 11.92% | 14.71% / 9.81% | 12.50% / 8.71% | 18.55% / 12.21% | 13.23% / 8.59% | 0.04787 |
+| PhoWhisper-medium | 21.04% / 10.15% | 11.45% / 7.96% | 10.12% / 7.40% | 14.14% / 9.70% | 10.19% / 6.84% | 0.08727 |
+| wav2vec2 | 26.91% / 12.27% | 17.08% / 9.79% | 15.18% / 9.03% | 20.61% / 11.66% | 15.56% / 8.74% | 0.00408 |
+
+Each region includes 372 utterances. The overall rates pool the words or characters rather than average the regional percentages. These are descriptive results: the subset is balanced by speaker and clip counts, not necessarily duration or provinces, and confidence intervals have not yet been calculated. The wav2vec2 implementation has not yet been numerically compared with the author's original code. Data and model revisions, settings, hashes and timing are in the [saved configurations and metrics](../../results/runs/E1-vimd-v02-batch4-20261228/). Predictions contain transcripts and are kept outside Git, on the server and in `results/local/E1-vimd-v02-batch4-20261228/`.
+
+The run copied the source files to a server directory without `.git`; hashes in the configurations record the exact files used, rather than a server commit. To rerun after installing the project's dependencies, obtain the pinned model revisions in the Hugging Face cache, place the ViMD test Parquet shards from the pinned dataset revision in a local directory, and use an output path outside the repository:
+
+```bash
+python scripts/baseline_vimd.py --model small --data /path/to/vimd/test-shards \
+  --ids results/tables/vimd_test_balanced_ids.csv --output /path/outside/repo/vimd-small
+```
+
+Repeat with `--model medium` and `--model ctc`, each with a new output directory. The runner loads models from the local cache (`local_files_only=True`); access to both gated PhoWhisper models is required when downloading them. Compare the input and code hashes before claiming a reproduced run; line-ending changes can affect file hashes.
 
 ## Speaker-bootstrap confidence intervals and error analysis
 
@@ -100,6 +121,6 @@ See the separate [VietMed-NER and MTER note](vietmed_ner_mter.md) for candidate 
 
 The [dataset profile](dataset_profile.md) contains cross-tabulations, speaker-ID overlap, duration, licenses and the balanced ViMD-test subset. ViMD min/mean/max reuse the earlier audio-header scan; the count of clips above 30 seconds is independently audited there.
 
-**Outstanding for G2:** ViMD baseline; document the confirmed sample review, resolve the protein alignment and VietMed-NER coverage, and calculate official MTER.
+**Outstanding for G2:** ViMD confidence intervals; document the confirmed sample review, resolve the protein alignment and VietMed-NER coverage, and calculate official MTER.
 
 **Optional later cleanup:** group the older root scripts by data statistics, pilot and baseline. Before moving them, update notebook/documentation paths and verify historical run provenance. They remain unchanged for now.

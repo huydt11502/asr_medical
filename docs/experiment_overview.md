@@ -4,7 +4,7 @@ This page summarizes the completed inference runs, their GPU, timing, results an
 
 ## Completed runs
 
-All runs below used a Tesla P40. Week 1 used the first 200 utterances in dataset order; week 2 used all 3,437 VietMed-test utterances. WER/CER values are percentages, calculated over the full set in each row.
+All runs below used a Tesla P40. Week 1 used the first 200 utterances in dataset order; the VietMed week 2 baseline used all 3,437 VietMed-test utterances. WER/CER values are percentages, calculated over the set in each row.
 
 | Run | Dataset | Raw WER / CER | Normalized WER / CER | GPU | Elapsed time | Source code |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -13,6 +13,9 @@ All runs below used a Tesla P40. Week 1 used the first 200 utterances in dataset
 | PhoWhisper-small baseline | VietMed-test, 3,437 | 22.01 / 14.58 | 18.69 / 13.71 (v0.2) | Tesla P40 | 18 min 39 s | [`baseline_vietmed.py`](../scripts/baseline_vietmed.py); `085b82f` |
 | wav2vec2-base baseline | VietMed-test, 3,437 | 20.60 / 12.62 | 20.42 / 12.44 (v0.2) | Tesla P40 | 1 min 39 s | [`baseline_vietmed.py`](../scripts/baseline_vietmed.py); `085b82f` |
 | PhoWhisper-medium baseline | VietMed-test, 3,437 | 21.21 / 14.71 | 17.77 / 13.86 (v0.2) | Tesla P40 | Full-run time unavailable; resumed part: 21 min 23 s | [`baseline_vietmed.py`](../scripts/baseline_vietmed.py); `085b82f` |
+| PhoWhisper-small baseline | Balanced ViMD-test subset, 1,116 | 23.93 / 11.92 | 14.71 / 9.81 (v0.2) | Tesla P40 | 21 min 28 s | [`baseline_vimd.py`](../scripts/baseline_vimd.py); source hashes in config |
+| PhoWhisper-medium baseline | Balanced ViMD-test subset, 1,116 | 21.04 / 10.15 | 11.45 / 7.96 (v0.2) | Tesla P40 | 36 min 32 s | [`baseline_vimd.py`](../scripts/baseline_vimd.py); source hashes in config |
+| wav2vec2-base baseline | Balanced ViMD-test subset, 1,116 | 26.91 / 12.27 | 17.08 / 9.79 (v0.2) | Tesla P40 | 5 min 05 s | [`baseline_vimd.py`](../scripts/baseline_vimd.py); source hashes in config |
 
 The 200-utterance pilot is exploratory and must not be compared as if it covered the full test set. v0.2 is a documented, limited normalization convention; see [normalization rules](normalization_rules.md).
 
@@ -37,6 +40,7 @@ All week 2 runs used FP32, batch size 4 and 16 kHz audio. Peak GPU VRAM and RAM 
 | Week 1 test pilot configuration, metrics and log | [E1 test pilot](../results/runs/E1-test-200-20261220/) |
 | Week 1 dev pilot configuration and metrics | [E1 dev pilot](../results/runs/E1-dev-200-20261217/) |
 | Week 2 configurations, metrics and summarized run log | [E1 v0.2 results](../results/runs/E1-v02-20261223/) |
+| ViMD subset configurations and metrics | [ViMD E1 v0.2 results](../results/runs/E1-vimd-v02-batch4-20261228/) |
 | Inspect week 1 tables and results | [Dataset notebook](../notebooks/01_dataset_overview.ipynb), [pilot notebook](../notebooks/02_pilot_200.ipynb) |
 | Week 1 / week 2 context | [Week 1](week_1/results.md), [week 2](week_2/results.md) |
 
@@ -53,4 +57,4 @@ git show 085b82f:src/thesis_asr/text/normalize_v02.py
 
 The current v0.1 normalizer has an English docstring, so its file hash differs from the historical run although the normalization logic was not changed. The default model revisions can change: compare recorded `model_revision` and code hashes before claiming an identical rerun.
 
-Per-utterance predictions contain transcripts and remain on the server outside Git. G1/G2 are private local references and are not committed. ViMD baseline, confidence intervals and MTER remain incomplete.
+Per-utterance predictions contain transcripts and remain outside Git on the server and in the ignored local results directory. G1/G2 are private local references and are not committed. ViMD confidence intervals and official MTER remain incomplete.
