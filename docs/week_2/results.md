@@ -20,7 +20,25 @@ On 28 December 2026, the three models were evaluated on the frozen [balanced sub
 | PhoWhisper-medium | 21.04% / 10.15% | 11.45% / 7.96% | 10.12% / 7.40% | 14.14% / 9.70% | 10.19% / 6.84% | 0.08727 |
 | wav2vec2 | 26.91% / 12.27% | 17.08% / 9.79% | 15.18% / 9.03% | 20.61% / 11.66% | 15.56% / 8.74% | 0.00408 |
 
-Each region includes 372 utterances. The overall rates pool the words or characters rather than average the regional percentages. These are descriptive results: the subset is balanced by speaker and clip counts, not necessarily duration or provinces, and confidence intervals have not yet been calculated. The wav2vec2 implementation has not yet been numerically compared with the author's original code. Data and model revisions, settings, hashes and timing are in the [saved configurations and metrics](../../results/runs/E1-vimd-v02-batch4-20261228/). Predictions contain transcripts and are kept outside Git, on the server and in `results/local/E1-vimd-v02-batch4-20261228/`.
+Each region includes 372 utterances. The overall rates pool the words or characters rather than average the regional percentages. These are descriptive results: the subset is balanced by speaker and clip counts, not necessarily duration or provinces. The wav2vec2 implementation has not yet been numerically compared with the author's original code. Data and model revisions, settings, hashes and timing are in the [saved configurations and metrics](../../results/runs/E1-vimd-v02-batch4-20261228/). Predictions contain transcripts and are kept outside Git, on the server and in `results/local/E1-vimd-v02-batch4-20261228/`.
+
+### ViMD confidence intervals
+
+Each selected clip has a distinct speaker ID. For each scope, 10,000 speaker IDs are sampled with replacement (seed `20261225`), with the same resamples used across models; errors and reference units are pooled within each sample. The 2.5th and 97.5th percentiles give the 95% interval. Overall resampling covers all 1,116 speakers; regional intervals resample the 372 speakers in that region. The intervals describe sampling variation under the speaker-independence assumption for this selected subset, not uncertainty about the entire ViMD population or the selection procedure.
+
+| Model | Overall WER v0.2 (95% CI) | Overall CER v0.2 (95% CI) |
+| --- | --- | --- |
+| PhoWhisper-small | 14.71% (14.04–15.46%) | 9.81% (9.31–10.39%) |
+| PhoWhisper-medium | 11.45% (10.93–12.00%) | 7.96% (7.59–8.36%) |
+| wav2vec2 | 17.08% (16.46–17.72%) | 9.79% (9.41–10.19%) |
+
+| Model | North WER v0.2 (95% CI) | Central WER v0.2 (95% CI) | South WER v0.2 (95% CI) |
+| --- | --- | --- | --- |
+| PhoWhisper-small | 12.50% (11.49–13.56%) | 18.55% (17.00–20.33%) | 13.23% (12.33–14.14%) |
+| PhoWhisper-medium | 10.12% (9.26–10.98%) | 14.14% (13.07–15.27%) | 10.19% (9.40–10.99%) |
+| wav2vec2 | 15.18% (14.19–16.18%) | 20.61% (19.35–21.91%) | 15.56% (14.64–16.49%) |
+
+Raw and v0.2 WER/CER intervals, including regional CER, are in the [complete table](../../results/runs/E1-v02-group-analysis-20261228/vimd_confidence_intervals.csv); the [analysis metadata](../../results/runs/E1-v02-group-analysis-20261228/analysis.json) records hashes and settings. These are not confidence intervals for differences between regions or models.
 
 The run copied the source files to a server directory without `.git`; hashes in the configurations record the exact files used, rather than a server commit. To rerun after installing the project's dependencies, obtain the pinned model revisions in the Hugging Face cache, place the ViMD test Parquet shards from the pinned dataset revision in a local directory, and use an output path outside the repository:
 
@@ -42,6 +60,32 @@ The batch-4 predictions contain 3,437 utterances and 27 distinct speaker IDs. We
 | PhoWhisper-medium | 17.77% (14.36–21.05%) | 13.86% (11.13–16.54%) | 5,139 / 3,976 / 4,654 |
 
 Paired speaker bootstrap for medium minus small gives a v0.2 WER difference of −0.93 percentage points (95% CI −1.89 to +0.27 percentage points); this interval includes zero and does not establish a difference under this analysis. The [full intervals](../../results/runs/E1-v02-batch4-analysis-20261225/tables/confidence_intervals.csv) include raw and normalized WER/CER; [paired differences](../../results/runs/E1-v02-batch4-analysis-20261225/tables/paired_small_medium.csv), [edit counts](../../results/runs/E1-v02-batch4-analysis-20261225/tables/edit_counts.csv), [screening counts](../../results/runs/E1-v02-batch4-analysis-20261225/tables/screening_counts.csv) and [method and hashes](../../results/runs/E1-v02-batch4-analysis-20261225/metadata/analysis.json) are recorded separately. WER uses whitespace-separated units; CER includes spaces, following the saved jiwer calculation.
+
+### VietMed-test by accent and recording condition
+
+The following corpus-level v0.2 rates are recalculated from the saved batch-4 predictions. Each cell is WER / CER; group sizes are the number of test utterances / distinct speaker IDs. The five accent and seven recording-condition groups each cover all 3,437 test utterances; categories absent from test are not scored.
+
+| Accent | Utterances / speakers | Small | Medium | wav2vec2 |
+| --- | ---: | --- | --- | --- |
+| North | 693 / 6 | 13.20% / 8.94% | 11.66% / 8.40% | 15.72% / 8.78% |
+| North Central Coast | 21 / 1 | 40.00% / 32.64% | 43.66% / 37.21% | 42.82% / 30.48% |
+| South Central Coast | 809 / 2 | 24.85% / 16.67% | 23.65% / 16.99% | 28.04% / 15.39% |
+| South East | 750 / 6 | 12.37% / 8.68% | 13.42% / 10.82% | 13.51% / 6.98% |
+| South West | 1,164 / 12 | 21.12% / 17.31% | 19.46% / 16.41% | 21.71% / 15.68% |
+
+| Recording condition | Utterances / speakers | Small | Medium | wav2vec2 |
+| --- | ---: | --- | --- | --- |
+| Consultation | 446 / 1 | 21.09% / 13.88% | 20.87% / 14.89% | 26.28% / 14.27% |
+| Diagnosis | 192 / 2 | 11.95% / 7.46% | 10.89% / 7.16% | 14.32% / 7.44% |
+| Lectures | 384 / 2 | 30.44% / 21.00% | 28.16% / 20.59% | 31.00% / 17.51% |
+| News | 312 / 5 | 14.48% / 10.51% | 13.10% / 10.37% | 14.89% / 9.73% |
+| Podcast | 766 / 2 | 14.58% / 12.07% | 14.91% / 13.17% | 14.12% / 8.39% |
+| Talkshow | 730 / 10 | 22.46% / 17.89% | 21.54% / 17.81% | 24.06% / 17.25% |
+| Tel | 607 / 5 | 13.44% / 9.11% | 11.67% / 8.41% | 16.27% / 9.05% |
+
+North Central Coast and Consultation each have only one speaker; other groups have as few as two. Accent, speaker, recording condition and content may be confounded, so these rates are descriptive and do not isolate a cause or represent an entire accent population. The original 49-second reference mismatch remains included. See the [machine-readable group table](../../results/runs/E1-v02-group-analysis-20261228/vietmed_by_group.csv) for full-precision raw and v0.2 rates and denominators.
+
+To reproduce both group tables and ViMD intervals from the private saved predictions, install the project dependencies and run `python scripts/evaluation/group_metrics.py --output results/runs/E1-v02-group-analysis-reproduction` from the repository root. The input locations and pinned selection default to those documented above; the output directory must not already exist. The [script](../../scripts/evaluation/group_metrics.py) does not run the models or write transcripts.
 
 For v0.2 word-level analysis, the screening rules flag output at least twice the reference length or an immediately repeated three-word sequence. The union contains 13, 20 and 10 sentences for small, medium and wav2vec2 respectively. These are **candidates**, not confirmed hallucinations; 25 distinct IDs appear across models, including the 49-second reference mismatch.
 
@@ -121,6 +165,6 @@ See the separate [VietMed-NER and MTER note](vietmed_ner_mter.md) for candidate 
 
 The [dataset profile](dataset_profile.md) contains cross-tabulations, speaker-ID overlap, duration, licenses and the balanced ViMD-test subset. ViMD min/mean/max reuse the earlier audio-header scan; the count of clips above 30 seconds is independently audited there.
 
-**Outstanding for G2:** ViMD confidence intervals; document the confirmed sample review, resolve the protein alignment and VietMed-NER coverage, and calculate official MTER.
+**Outstanding for G2:** the original VietMed batch-4 medium run lacks a complete inference RTF; document the confirmed sample review, resolve the protein alignment and VietMed-NER coverage, and calculate official MTER.
 
 **Optional later cleanup:** group the older root scripts by data statistics, pilot and baseline. Before moving them, update notebook/documentation paths and verify historical run provenance. They remain unchanged for now.

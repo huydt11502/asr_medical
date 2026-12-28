@@ -57,4 +57,4 @@ git show 085b82f:src/thesis_asr/text/normalize_v02.py
 
 The current v0.1 normalizer has an English docstring, so its file hash differs from the historical run although the normalization logic was not changed. The default model revisions can change: compare recorded `model_revision` and code hashes before claiming an identical rerun.
 
-Per-utterance predictions contain transcripts and remain outside Git on the server and in the ignored local results directory. G1/G2 are private local references and are not committed. ViMD confidence intervals and official MTER remain incomplete.
+Per-utterance predictions contain transcripts and remain outside Git on the server and in the ignored local results directory. G1/G2 are private local references and are not committed. The [week 2 results](week_2/results.md) include VietMed rates by accent and recording condition and ViMD speaker-bootstrap intervals. Official MTER remains incomplete.
