@@ -1,10 +1,12 @@
 # Experiment Overview
 
-> The historical week 2 E1 results were generated before the padding correction and are provisional. [Priority 0 dev checks](week_3/priority0.md) do not replace the pending full E1 reruns.
+## Current results
+
+The current corrected E1 results are in [E1-corrected-20270101](../results/runs/E1-corrected-20270101/). The historical E1-v02 and batch16 results predate the padding fix and are retained for comparison.
 
 This page summarizes the completed inference runs, their GPU, timing, results and source-code provenance. No model training or LoRA fine-tuning was performed in these runs.
 
-## Completed runs
+## Historical completed runs
 
 All runs below used a Tesla P40. Week 1 used the first 200 utterances in dataset order; the VietMed week 2 baseline used all 3,437 VietMed-test utterances. WER/CER values are percentages, calculated over the set in each row.
 

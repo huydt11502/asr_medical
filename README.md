@@ -1,5 +1,9 @@
 # Vietnamese Medical Speech Recognition
 
+## Current results
+
+The current corrected E1 results are in [E1-corrected-20270101](results/runs/E1-corrected-20270101/). The historical E1-v02 and batch16 results predate the padding fix and are retained for comparison.
+
 Code and experiment records for evaluating Vietnamese medical ASR on VietMed and ViMD.
 
 For the complete list of runs, GPU, timings, commits and result locations, start with the [Experiment Overview](docs/experiment_overview.md).
