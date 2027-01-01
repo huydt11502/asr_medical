@@ -1,5 +1,7 @@
 # Week 2 — G2 baseline
 
+> **Historical, provisional results before the padding correction.** G3 identified a batch-padding issue; the old VietMed and ViMD E1 scores below must not be treated as the final baseline. See the [dev checks](../week_3/priority0.md). Full E1 reruns remain pending.
+
 The instructor's G2 document is maintained separately and is not committed to this repository. Unlike the 200-utterance week 1 pilot, week 2 evaluated **three models on all 3,437 VietMed-test utterances** using v0.2 normalization.
 
 | Model | Raw WER | Raw CER | WER v0.2 | CER v0.2 |

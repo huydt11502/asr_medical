@@ -1,0 +1,14 @@
+{
+  "rows": 200,
+  "wer_raw": 0.19600914570775307,
+  "cer_raw": 0.12083353908448966,
+  "wer_v02": 0.16088131365620453,
+  "cer_v02": 0.11246110534894059,
+  "audio_seconds_decoded": 1256.0,
+  "inference_seconds": 96.22145236283541,
+  "rtf_inference": 0.07660943659461418,
+  "pipeline_seconds": 103.78377690445632,
+  "rtf_pipeline": 0.08263039562456713,
+  "elapsed_seconds": 108.86436745524406,
+  "predictions_sha256": "dfa0371f28f9f24f549f8aa5e7564e32ec15120cb5e5cf260506aa82f9264e88"
+}

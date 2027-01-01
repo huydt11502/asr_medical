@@ -1,0 +1,45 @@
+{
+  "task": "tokens",
+  "script_sha256": "f010a657d432d9309413e4c037ebdd2237efbeaef39a2077fc90ad967cdfcfba",
+  "result": {
+    "method": "Retokenize saved decoded predictions without special tokens; single-segment rows only. This is a proxy, not the original generated token IDs or proof of truncation.",
+    "runs": [
+      {
+        "run": "VietMed-small",
+        "rows": 3437,
+        "single_segment_rows": 3436,
+        "multi_or_unknown_segment_excluded": 1,
+        "retokenized_at_least_220": 1,
+        "max_retokenized": 225,
+        "prediction_sha256": "0b07d5d06ebc6b15a1579bb08ee9b99da4cab9c4003332da172902f12eaa1ad9"
+      },
+      {
+        "run": "VietMed-medium",
+        "rows": 3437,
+        "single_segment_rows": 3436,
+        "multi_or_unknown_segment_excluded": 1,
+        "retokenized_at_least_220": 4,
+        "max_retokenized": 225,
+        "prediction_sha256": "e8cbf29c2f02c275929ace4b011461b7ecbe20cf6c341b934676a3d75c0e64b7"
+      },
+      {
+        "run": "ViMD-small",
+        "rows": 1116,
+        "single_segment_rows": 1074,
+        "multi_or_unknown_segment_excluded": 42,
+        "retokenized_at_least_220": 14,
+        "max_retokenized": 225,
+        "prediction_sha256": "4e599294821c3b902f299bbb407ed08c0270dc03dae381c582f2437ba5f7c98f"
+      },
+      {
+        "run": "ViMD-medium",
+        "rows": 1116,
+        "single_segment_rows": 1074,
+        "multi_or_unknown_segment_excluded": 42,
+        "retokenized_at_least_220": 10,
+        "max_retokenized": 225,
+        "prediction_sha256": "0de7df1ae980d3a4ee5ba6599f85d4c7ba3338505458ad277e3196527c503ed1"
+      }
+    ]
+  }
+}

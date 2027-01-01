@@ -1,0 +1,27 @@
+{
+  "task": "overlap",
+  "script_sha256": "f010a657d432d9309413e4c037ebdd2237efbeaef39a2077fc90ad967cdfcfba",
+  "result": {
+    "selected_manifest_sha256": "b9fe4d49623975a90fc12e477e68cb6adedb74469ff7b401611cdbb8251b5e2d",
+    "by_region": {
+      "North": {
+        "selected_clips": 372,
+        "selected_speakers": 372,
+        "selected_speakers_in_valid": 0,
+        "all_test_speakers_in_valid": 0
+      },
+      "Central": {
+        "selected_clips": 372,
+        "selected_speakers": 372,
+        "selected_speakers_in_valid": 0,
+        "all_test_speakers_in_valid": 2
+      },
+      "South": {
+        "selected_clips": 372,
+        "selected_speakers": 372,
+        "selected_speakers_in_valid": 0,
+        "all_test_speakers_in_valid": 0
+      }
+    }
+  }
+}

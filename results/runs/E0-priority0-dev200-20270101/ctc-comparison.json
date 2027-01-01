@@ -1,0 +1,22 @@
+{
+  "model": "nguyenvulebinh/wav2vec2-base-vi-vlsp2020",
+  "rows": 200,
+  "input_groups_compared": [
+    1,
+    16
+  ],
+  "effective_model_batch_sizes": [
+    1,
+    1
+  ],
+  "mode": "individual unpadded full-clip CTC in both runs; native batch 16 not tested",
+  "different_raw": 0,
+  "different_v02": 0,
+  "criterion": "0 differences: pass; 1-3: review; 4 or more: not passed",
+  "status": "pass",
+  "git_commit": "b521add42a8841654983c2de83ba8a7f4be2f622",
+  "prediction_sha256": [
+    "b6afcd548c8fd5c8475067f34f290354483064cd71380afbce08b2cf006976cd",
+    "b6afcd548c8fd5c8475067f34f290354483064cd71380afbce08b2cf006976cd"
+  ]
+}

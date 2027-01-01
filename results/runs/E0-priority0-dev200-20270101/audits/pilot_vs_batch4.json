@@ -1,0 +1,16 @@
+{
+  "task": "pilot",
+  "script_sha256": "f010a657d432d9309413e4c037ebdd2237efbeaef39a2077fc90ad967cdfcfba",
+  "result": {
+    "rows_before_filter": 200,
+    "duration_filter": "less than 30 seconds",
+    "rows_scored": 200,
+    "different_raw": 70,
+    "different_v02": 70,
+    "pilot_wer_v02": 0.11656310263552604,
+    "batch4_wer_v02": 0.11527748017998714,
+    "pilot_prediction_sha256": "431c6c6fd5a1acd8913c88dac2668abc8a5aeba24e14a72e36035da5bcf0594d",
+    "batch4_prediction_sha256": "0b07d5d06ebc6b15a1579bb08ee9b99da4cab9c4003332da172902f12eaa1ad9",
+    "caveat": "Historical runs differ in more than batch size, including generation token limit; differences do not prove padding alone caused them. Descriptive only; do not tune on test."
+  }
+}

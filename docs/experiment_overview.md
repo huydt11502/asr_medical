@@ -1,5 +1,7 @@
 # Experiment Overview
 
+> The historical week 2 E1 results were generated before the padding correction and are provisional. [Priority 0 dev checks](week_3/priority0.md) do not replace the pending full E1 reruns.
+
 This page summarizes the completed inference runs, their GPU, timing, results and source-code provenance. No model training or LoRA fine-tuning was performed in these runs.
 
 ## Completed runs
