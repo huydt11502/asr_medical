@@ -75,3 +75,52 @@ def test_export_allowlist_has_no_audio_or_per_utterance_files(tmp_path):
     assert all('prediction' not in p.name and 'audio' not in p.name for p in paths)
     with pytest.raises(ValueError, match='not complete'):
         validate_export(tmp_path)
+
+
+def test_export_and_validate_completed_aggregate_results(tmp_path):
+    runs, analysis = tmp_path / 'runs', tmp_path / 'analysis'
+    analysis.mkdir()
+    commit = 'synthetic-commit'
+    (analysis / 'completion.json').write_text(json.dumps({'status': 'complete', 'run_commit': commit}), encoding='utf8')
+    preflight = tmp_path / 'preflight.json'
+    preflight.write_text(json.dumps({'status': 'completed', 'duration_seconds': 50.0, 'git_commit': commit}), encoding='utf8')
+    for dataset in ('vietmed', 'vimd'):
+        for model in ('small', 'medium', 'ctc'):
+            name = 'wav2vec2' if dataset == 'vietmed' and model == 'ctc' else model
+            folder = runs / dataset / name; folder.mkdir(parents=True)
+            config = {'split': 'test', 'count': 3437 if dataset == 'vietmed' else 1116,
+                      'batch_size': 1 if model == 'ctc' else 4, 'git_commit': commit,
+                      'git_status_porcelain': '', 'normalization_version': 'v0.2'}
+            score = {'wer_raw': 0.2, 'cer_raw': 0.1, 'wer_v02': 0.15, 'cer_v02': 0.08}
+            metrics = {'rtf_inference': 0.02, 'rtf_pipeline': 0.03, 'predictions_sha256': 'hash'}
+            metrics.update({'overall': score} if dataset == 'vimd' else score)
+            (folder / 'config.json').write_text(json.dumps(config), encoding='utf8')
+            (folder / 'metrics.json').write_text(json.dumps(metrics), encoding='utf8')
+        with (analysis / f'{dataset}_before_after.csv').open('w', encoding='utf8', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=['model', 'rows']); writer.writeheader()
+            writer.writerows({'model': model, 'rows': 3437 if dataset == 'vietmed' else 1116} for model in ('small', 'medium', 'ctc'))
+    for relative in ('vietmed_summary/tables/paired_small_medium.csv', 'vietmed_summary/tables/edit_counts.csv',
+                     'vietmed_summary/tables/screening_counts.csv', 'group_summary/vietmed_by_group.csv'):
+        path = analysis / relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('field\n0\n', encoding='utf8')
+    for relative in ('vietmed_summary/metadata/analysis.json', 'group_summary/analysis.json'):
+        path = analysis / relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_text('{}', encoding='utf8')
+    for relative, vimd in [('vietmed_summary/tables/confidence_intervals.csv', False), ('group_summary/vimd_confidence_intervals.csv', True)]:
+        path = analysis / relative; path.parent.mkdir(parents=True, exist_ok=True)
+        fields = ['model', 'normalization', 'unit'] + (['scope'] if vimd else [])
+        with path.open('w', encoding='utf8', newline='') as f:
+            writer = csv.DictWriter(f, fieldnames=fields); writer.writeheader()
+            for model in ('small', 'medium', 'wav2vec2'):
+                for unit in ('word', 'character'):
+                    row = {'model': model, 'normalization': 'v0.2', 'unit': unit}
+                    if vimd: row['scope'] = 'overall'
+                    writer.writerow(row)
+    output = tmp_path / 'export'
+    journal = tmp_path / 'experiments.csv'
+    fields = ['run_id', 'date', 'commit', 'exp', 'config', 'data', 'seed', 'normalize_version', 'dev_result', 'test_result', 'notes']
+    with journal.open('w', encoding='utf8', newline='') as f: csv.DictWriter(f, fieldnames=fields).writeheader()
+    script = Path(__file__).resolve().parents[2] / 'scripts/evaluation/export_corrected.py'
+    subprocess.run([sys.executable, str(script), '--runs', str(runs), '--analysis', str(analysis), '--preflight', str(preflight),
+                    '--output', str(output), '--run-date', '2027-01-01', '--journal-source', str(journal)], check=True, capture_output=True)
+    validated, metadata = validate_export(output)
+    assert metadata['run_commit'] == commit
+    assert len(list(validated.rglob('*.json'))) + len(list(validated.rglob('*.csv'))) == 24

@@ -16,6 +16,7 @@ def main():
     p.add_argument('--preflight', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--run-date', required=True)
+    p.add_argument('--journal-source', type=Path, default=ROOT / 'results/experiments.csv')
     args = p.parse_args()
     if args.output.exists() or args.output.resolve().is_relative_to(ROOT):
         p.error('Use a new output directory outside the repository')
@@ -50,7 +51,7 @@ def main():
     shutil.copyfile(args.preflight, output_runs / 'ctc_memory_50s.json')
     journal = args.output / 'results/experiments.csv'
     journal.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / 'results/experiments.csv', journal)
+    shutil.copyfile(args.journal_source, journal)
     subprocess.run([sys.executable, str(ROOT / 'scripts/evaluation/record_full_runs.py'),
                     '--runs', str(output_runs), '--csv', str(journal), '--run-date', args.run_date,
                     '--config-prefix', 'results/runs/E1-corrected-20270101'], cwd=ROOT, check=True)
