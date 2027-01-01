@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "run_commit": "e2cb928576e0f32cbc686bfe9cb1cd41c4723266",
+  "analysis_commit": "1adbb68c02a54f72159e236f29dfe869b9576d67",
+  "analysis_git_status_porcelain": "",
+  "seed": 20261225,
+  "iterations": 10000,
+  "script_sha256": "f3740b67ed844af9219f6132b8f2f35526b32f04225d98faa4196ce0f5e5cd4c",
+  "private_review_files": "private_vietmed/ contains transcripts and must not be added to Git"
+}

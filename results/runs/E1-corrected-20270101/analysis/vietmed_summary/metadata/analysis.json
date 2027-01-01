@@ -1,0 +1,35 @@
+{
+  "dataset_revision": "3cec171fa8653db0549783a47268f8680014df84",
+  "split": "test",
+  "batch_size": 4,
+  "ctc_batch_size": 1,
+  "normalization": "v0.2 and raw",
+  "utterances": 3437,
+  "speaker_id_count": 27,
+  "bootstrap_unit": "speaker ID, sampled with replacement",
+  "bootstrap_iterations": 10000,
+  "bootstrap_seed": 20261225,
+  "confidence_interval": "95% percentile",
+  "character_space_policy": "spaces included as in jiwer.cer",
+  "flag_rules": [
+    "prediction has at least twice as many whitespace-separated units as reference",
+    "prediction contains an immediately repeated trigram"
+  ],
+  "flag_warning": "Screening only; not confirmed hallucination or labeling errors",
+  "source_sha256": {
+    "small": "5a2c91e9cee9284ee2a403d81641c114723e5454ccf334eeb4aec163fb2bdaee",
+    "medium": "92cf31d96bb254670134c67878429b6ba34dd044e805bae3cc20102e5062fb9d",
+    "wav2vec2": "a9c8e9dc036b92a7bdafa3146088e40dc4ff7da3c2c96c65c3b2e3ae02d2d7e2"
+  },
+  "config_sha256": {
+    "small": "a5bebaad297f7c384d5e674f0ed9d366e24fda9c83a0c0b19ea7ae4eb7205b91",
+    "medium": "87a0a672fd83a45181d9ec95cd689628da94925ae4c17471c179b51d77d11fc1",
+    "wav2vec2": "caeef93bd5382093388fcffadd9849c6e088b55a8edacd0385713cb2fcb59a13"
+  },
+  "script_sha256": "570904ee3af0c8b93c2d52c9af6cb9fdd98865cb5837feec9de11d7f3336cdcd",
+  "analysis_module_sha256": "e789bdb5b2226f17ece4a5d334b28a0b389c23ad2542af06bde384aa7323ee13",
+  "python": "3.12.16",
+  "jiwer": "4.0.0",
+  "rapidfuzz": "3.14.7",
+  "numpy": "2.5.5"
+}

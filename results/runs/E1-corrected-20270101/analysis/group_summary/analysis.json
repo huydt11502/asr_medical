@@ -1,0 +1,29 @@
+{
+  "bootstrap_unit": "speaker ID sampled with replacement within scope",
+  "iterations": 10000,
+  "seed": 20261225,
+  "interval": "95% percentile",
+  "paired_resamples_across_models": true,
+  "vimd_selection_sha256": "b9fe4d49623975a90fc12e477e68cb6adedb74469ff7b401611cdbb8251b5e2d",
+  "input_prediction_sha256": {
+    "vietmed_small": "5a2c91e9cee9284ee2a403d81641c114723e5454ccf334eeb4aec163fb2bdaee",
+    "vimd_small": "6aeedc6af137d08aaeb3dd15d9e3f3fd5d03f7079ad8819ba79c080f99f08d1e",
+    "vietmed_medium": "92cf31d96bb254670134c67878429b6ba34dd044e805bae3cc20102e5062fb9d",
+    "vimd_medium": "56979873ffb085c6c04b4d0c9a51fc297572ace988a698faa5a8b38fc599eaf4",
+    "vietmed_wav2vec2": "a9c8e9dc036b92a7bdafa3146088e40dc4ff7da3c2c96c65c3b2e3ae02d2d7e2",
+    "vimd_wav2vec2": "10ae5fd9391cf3b4a0f0a3838b7e1af29030bdcd4b397bacb6695609d7c7827b"
+  },
+  "source_sha256": "39a0bdcbd7308417df1456736ffb5ff17584556641e2a9e29bbf7cb3a8a22892",
+  "normalizer_sha256": "177683bfbd5ee375725d4b806cf6b98974bf64ff43e0ddbb8f12041e66d05227",
+  "counts_module_sha256": "e789bdb5b2226f17ece4a5d334b28a0b389c23ad2542af06bde384aa7323ee13",
+  "versions": {
+    "python": "3.12.16",
+    "jiwer": "4.0.0",
+    "numpy": "2.5.5"
+  },
+  "limitations": [
+    "Groups with one speaker are descriptive only; accent and recording condition can be confounded.",
+    "ViMD subset is balanced by utterances and speakers, not necessarily duration or provinces.",
+    "The VietMed batch-4 medium inference RTF is unavailable from the interrupted run."
+  ]
+}

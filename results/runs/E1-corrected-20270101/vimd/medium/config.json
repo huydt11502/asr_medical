@@ -1,0 +1,33 @@
+{
+  "model": "vinai/PhoWhisper-medium",
+  "model_revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+  "dataset": "nguyendv02/ViMD_Dataset",
+  "dataset_revision": "3a5b30157034e7eadd5c75fae1a820c6f9383398",
+  "split": "test",
+  "count": 1116,
+  "selection_sha256": "b9fe4d49623975a90fc12e477e68cb6adedb74469ff7b401611cdbb8251b5e2d",
+  "input_group_size": 4,
+  "batch_size": 4,
+  "dtype": "float32",
+  "sample_rate": 16000,
+  "whisper_chunk_seconds": 30,
+  "ctc_chunk_seconds": null,
+  "padding": "waveform max_length 30 seconds",
+  "chunk_overlap_seconds": 0,
+  "decoding": "Vietnamese transcribe, no timestamps, num_beams=1, max_new_tokens=440",
+  "normalization_version": "v0.2",
+  "python": "3.12.16",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.46.3",
+  "gpu": "Tesla P40",
+  "git_commit": "e2cb928576e0f32cbc686bfe9cb1cd41c4723266",
+  "git_status_porcelain": "",
+  "selection_audit": {
+    "selected_speakers": 1116,
+    "train_valid_overlap_speakers": 0
+  },
+  "script_sha256": "2ee19cecc65ed424981655ddc33c7fd29fff935478cc97492b0fc6b290cc1a5f",
+  "shared_baseline_sha256": "78c6351d78da6fca5501d5484e5113426c0f3e1c7ec7fa9af366e04525fb64f5",
+  "normalize_sha256": "177683bfbd5ee375725d4b806cf6b98974bf64ff43e0ddbb8f12041e66d05227",
+  "normalize_v01_base_sha256": "38ecae1b74871109797cb6557b9feba59219e246ea7324fee35791678fbdd122"
+}
