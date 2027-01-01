@@ -13,6 +13,7 @@ def main():
     p.add_argument('--runs', type=Path, required=True)
     p.add_argument('--csv', type=Path, default=ROOT / 'results/experiments.csv')
     p.add_argument('--run-date', required=True, help='Actual start date, YYYY-MM-DD')
+    p.add_argument('--config-prefix', type=Path, help='Repo-relative destination for the copied safe configs')
     args = p.parse_args()
     date.fromisoformat(args.run_date)
     with args.csv.open(encoding='utf-8-sig', newline='') as f:
@@ -34,8 +35,13 @@ def main():
                 raise ValueError(f'Unclean or missing provenance: {dataset} {model}')
             run_id = f'E1-corrected-{dataset}-{model}-{args.run_date.replace("-", "")}'
             if run_id in known: raise ValueError(f'Duplicate run ID: {run_id}')
-            try: config_path = (folder / 'config.json').resolve().relative_to(ROOT).as_posix()
-            except ValueError: config_path = str(folder / 'config.json')
+            if args.config_prefix:
+                if args.config_prefix.is_absolute() or '..' in args.config_prefix.parts:
+                    raise ValueError('config-prefix must be a repository-relative path')
+                config_path = (args.config_prefix / dataset / folder_name / 'config.json').as_posix()
+            else:
+                try: config_path = (folder / 'config.json').resolve().relative_to(ROOT).as_posix()
+                except ValueError: config_path = str(folder / 'config.json')
             metric_text = ' '.join(f'{key} {values[key]:.10f}' for key in ('wer_raw', 'cer_raw', 'wer_v02', 'cer_v02'))
             notes = (f'model={model}; batch={batch}; rtf_inference={metrics["rtf_inference"]:.8f}; '
                      f'rtf_pipeline={metrics["rtf_pipeline"]:.8f}; '
