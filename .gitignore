@@ -29,8 +29,10 @@ pred_transcripts*
 *.token
 # Private reference material
 template_asr/
-G1-11.12.26.docx
-G2-21.12.26.docx
+G[0-9]*-*.docx
+_Reports/
+R[0-9]*.docx
+~$*.docx
 \[To-do] Central Vietnam Accent.pdf
 R1-*.docx
 R1-*.pdf

@@ -28,6 +28,9 @@ from thesis_asr.text.normalize import normalize as normalize_v01
 DATA_REVISION = "3cec171fa8653db0549783a47268f8680014df84"
 MODELS = {"small": "vinai/PhoWhisper-small", "medium": "vinai/PhoWhisper-medium",
           "ctc": "nguyenvulebinh/wav2vec2-base-vi-vlsp2020"}
+MODEL_REVISIONS = {"small": "a86b604c346caf7148c37512eafe783a16420adb",
+                   "medium": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+                   "ctc": "50a30dadb3ec98a0d4cdb1eb1ea315aff538f7c2"}
 
 
 class VietWav2Vec2ForCTC(Wav2Vec2ForCTC):
@@ -74,6 +77,56 @@ def read_audio(row):
     return signal
 
 
+def git_provenance():
+    """Require an actual clean checkout and record its commit and status."""
+    try:
+        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+        status = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL)
+    except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+        raise RuntimeError("Run from a Git checkout with a committed clean working tree") from exc
+    if status:
+        raise RuntimeError("Commit changes before inference; git status --porcelain is not empty")
+    return {"git_commit": commit, "git_status_porcelain": status}
+
+
+def decode_batch(model, processor, sounds, model_kind, batch_size, forced_ids):
+    """Whisper pads waveform to 30 s; group-normalized CTC runs one whole clip at a time."""
+    segments, mapping = [], []
+    for index, sound in enumerate(sounds):
+        parts = [sound] if model_kind == "ctc" else chunks(sound, seconds=30)
+        if not len(sound):
+            raise ValueError("Empty audio")
+        for part in parts:
+            segments.append(part)
+            mapping.append(index)
+    decoded = [[] for _ in sounds]
+    elapsed = 0.0
+    effective_batch = 1 if model_kind == "ctc" else batch_size
+    for offset in range(0, len(segments), effective_batch):
+        batch = segments[offset:offset + effective_batch]
+        if model_kind == "ctc":
+            inputs = processor(batch[0], sampling_rate=16000, return_tensors="pt", padding=False,
+                               return_attention_mask=False)
+        else:
+            inputs = processor(batch, sampling_rate=16000, return_tensors="pt", padding="max_length",
+                               return_attention_mask=True)
+        inputs = {k: v.to("cuda") for k, v in inputs.items()}
+        torch.cuda.synchronize()
+        t0 = time.monotonic()
+        with torch.inference_mode():
+            if model_kind == "ctc":
+                ids = model(**inputs).logits.argmax(dim=-1)
+                texts = [processor.decode(ids[0])]
+            else:
+                ids = model.generate(**inputs, forced_decoder_ids=forced_ids, num_beams=1, max_new_tokens=440)
+                texts = processor.batch_decode(ids, skip_special_tokens=True)
+        torch.cuda.synchronize()
+        elapsed += time.monotonic() - t0
+        for j, text in enumerate(texts):
+            decoded[mapping[offset + j]].append(text.strip())
+    return decoded, elapsed
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", choices=MODELS, required=True)
@@ -83,12 +136,12 @@ def main():
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--count", type=int, default=None)
     p.add_argument("--offset", type=int, default=0)
-    p.add_argument("--code-commit", default=None, help="source commit, if code was copied without .git")
     args = p.parse_args()
     if args.batch_size < 1 or args.offset < 0 or (args.count is not None and args.count < 1):
         p.error("count and batch size must be positive; offset cannot be negative")
     if args.output.resolve().is_relative_to(ROOT):
         p.error("output with transcripts must be outside the repository")
+    provenance = git_provenance()
     args.output.mkdir(parents=True, exist_ok=False)
     start = time.monotonic()
     if not torch.cuda.is_available():
@@ -100,63 +153,37 @@ def main():
     n = args.count or len(data) - args.offset
     name = MODELS[args.model]
     processor_cls = Wav2Vec2Processor if args.model == "ctc" else AutoProcessor
-    processor = processor_cls.from_pretrained(name)
+    processor = processor_cls.from_pretrained(name, revision=MODEL_REVISIONS[args.model])
     cls = VietWav2Vec2ForCTC if args.model == "ctc" else AutoModelForSpeechSeq2Seq
-    model, loading = cls.from_pretrained(name, torch_dtype=torch.float32, output_loading_info=True)
+    model, loading = cls.from_pretrained(name, revision=MODEL_REVISIONS[args.model], torch_dtype=torch.float32, output_loading_info=True)
     if loading["missing_keys"] or loading["unexpected_keys"] or loading["mismatched_keys"]:
         raise RuntimeError(f"Checkpoint weights did not load exactly: {loading}")
     model = model.to("cuda").eval()
     forced_ids = None if args.model == "ctc" else processor.get_decoder_prompt_ids(language="vi", task="transcribe")
-    try:
-        commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
-    except (FileNotFoundError, subprocess.CalledProcessError):
-        commit = None
     config = {"model": name, "model_revision": getattr(model.config, "_commit_hash", None),
               "dataset_revision": DATA_REVISION, "split": args.split, "selection": "first rows in dataset order",
-              "count": n, "offset": args.offset, "batch_size": args.batch_size, "dtype": "float32", "sample_rate": 16000,
-              "whisper_chunk_seconds": 30, "ctc_chunk_seconds": 15, "chunk_overlap_seconds": 0,
+              "count": n, "offset": args.offset, "input_group_size": args.batch_size,
+              "batch_size": 1 if args.model == "ctc" else args.batch_size, "dtype": "float32", "sample_rate": 16000,
+              "whisper_chunk_seconds": 30, "ctc_chunk_seconds": None, "chunk_overlap_seconds": 0,
+              "padding": "none, one full clip at a time" if args.model == "ctc" else "waveform max_length 30 seconds",
               "decoding": "greedy CTC without language model" if args.model == "ctc" else
-                          "Vietnamese transcribe, no timestamps, num_beams=1, max_new_tokens=225",
+                          "Vietnamese transcribe, no timestamps, num_beams=1, max_new_tokens=440",
               "normalization_version": NORMALIZE_VERSION, "python": platform.python_version(),
               "torch": torch.__version__, "transformers": transformers.__version__,
-              "gpu": torch.cuda.get_device_name(0), "git_commit": commit,
-              "source_commit_declared": args.code_commit,
+              "gpu": torch.cuda.get_device_name(0), **provenance,
               "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               "normalize_sha256": hashlib.sha256(Path(normalize.__code__.co_filename).read_bytes()).hexdigest(),
               "normalize_v01_base_sha256": hashlib.sha256(Path(normalize_v01.__code__.co_filename).read_bytes()).hexdigest()}
     (args.output / "config.json").write_text(json.dumps(config, indent=2), encoding="utf-8")
     predictions, audio_seconds, infer_seconds = [], 0.0, 0.0
+    pipeline_start = time.monotonic()
     with (args.output / "predictions.jsonl").open("x", encoding="utf-8") as output:
         for first in range(0, n, args.batch_size):
             rows = [data[args.offset + i] for i in range(first, min(first + args.batch_size, n))]
             sounds = [read_audio(row) for row in rows]
             audio_seconds += sum(len(x) / 16000 for x in sounds)
-            segments, mapping = [], []
-            for index, sound in enumerate(sounds):
-                for part in chunks(sound, seconds=15 if args.model == "ctc" else 30):
-                    segments.append(part)
-                    mapping.append(index)
-            decoded = [[] for _ in rows]
-            for offset in range(0, len(segments), args.batch_size):
-                batch = segments[offset:offset + args.batch_size]
-                inputs = processor(batch, sampling_rate=16000, return_tensors="pt", padding=True,
-                                   return_attention_mask=True)
-                inputs = {k: v.to("cuda") for k, v in inputs.items()}
-                torch.cuda.synchronize()
-                t0 = time.monotonic()
-                with torch.inference_mode():
-                    if args.model == "ctc":
-                        logits = model(**inputs).logits
-                        lengths = model._get_feat_extract_output_lengths(inputs["attention_mask"].sum(-1)).cpu().tolist()
-                        ids = logits.argmax(dim=-1)
-                        texts = [processor.decode(ids[i, :int(length)]) for i, length in enumerate(lengths)]
-                    else:
-                        ids = model.generate(**inputs, forced_decoder_ids=forced_ids, num_beams=1, max_new_tokens=225)
-                        texts = processor.batch_decode(ids, skip_special_tokens=True)
-                torch.cuda.synchronize()
-                infer_seconds += time.monotonic() - t0
-                for j, text in enumerate(texts):
-                    decoded[mapping[offset + j]].append(text.strip())
+            decoded, duration = decode_batch(model, processor, sounds, args.model, args.batch_size, forced_ids)
+            infer_seconds += duration
             for row, texts in zip(rows, decoded):
                 ref, hyp = row["text"], " ".join(texts).strip()
                 result = {"id": row["utterance_id"], "speaker": row["speaker_name"], "accent": row["accent"],
@@ -168,6 +195,7 @@ def main():
                 predictions.append(result)
             output.flush()
             print(f"{args.model} {args.split}: {min(first + args.batch_size, n)}/{n}", flush=True)
+    pipeline_seconds = time.monotonic() - pipeline_start
     refs = [r["reference"] for r in predictions]
     hyps = [r["prediction"] for r in predictions]
     nr = [r["reference_normalized"] for r in predictions]
@@ -175,7 +203,9 @@ def main():
     metrics = {"rows": n, "wer_raw": jiwer.wer(refs, hyps), "cer_raw": jiwer.cer(refs, hyps),
                "wer_v02": jiwer.wer(nr, nh), "cer_v02": jiwer.cer(nr, nh),
                "audio_seconds_decoded": audio_seconds, "inference_seconds": infer_seconds,
-               "rtf_inference": infer_seconds / audio_seconds, "elapsed_seconds": time.monotonic() - start}
+               "rtf_inference": infer_seconds / audio_seconds, "pipeline_seconds": pipeline_seconds,
+               "rtf_pipeline": pipeline_seconds / audio_seconds, "elapsed_seconds": time.monotonic() - start,
+               "predictions_sha256": hashlib.sha256((args.output / "predictions.jsonl").read_bytes()).hexdigest()}
     (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(json.dumps(metrics), flush=True)
 
