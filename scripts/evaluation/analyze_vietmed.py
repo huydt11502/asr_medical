@@ -49,14 +49,15 @@ def read_predictions(path):
     return rows
 
 
-def validate_config(path, model):
+def validate_config(path, model, ctc_batch_size=4):
     """Check every part of an interrupted run before describing it as batch 4."""
     config = json.loads(path.read_text(encoding="utf-8"))
     parts = config.get("part_configs", [config])
     if not parts:
         raise ValueError(f"No run configurations in {path}")
     required = {"model": MODEL_NAMES[model], "dataset_revision": DATA_REVISION,
-                "split": "test", "batch_size": 4, "normalization_version": "v0.2"}
+                "split": "test", "batch_size": ctc_batch_size if model == 'wav2vec2' else 4,
+                "normalization_version": "v0.2"}
     for part in parts:
         if any(part.get(key) != value for key, value in required.items()):
             raise ValueError(f"Unexpected model, data, split, batch or normalization in {path}")
@@ -85,6 +86,8 @@ def main():
     parser.add_argument("--private-dir", type=Path, required=True)
     parser.add_argument("--iterations", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20261225)
+    parser.add_argument("--ctc-batch-size", type=int, choices=[1, 4], default=4,
+                        help="Expected effective CTC batch size (4 for historical runs, 1 for corrected runs)")
     args = parser.parse_args()
     if args.iterations < 1000:
         parser.error("at least 1,000 bootstrap iterations are required")
@@ -98,7 +101,7 @@ def main():
     paths = {m: args.input_root / m / "predictions.jsonl" for m in MODELS}
     config_paths = {m: args.input_root / m / "config.json" for m in MODELS}
     for model in MODELS:
-        validate_config(config_paths[model], model)
+        validate_config(config_paths[model], model, args.ctc_batch_size)
     data = {m: read_predictions(paths[m]) for m in MODELS}
     signature = [(r["id"], r["speaker"], r["reference"]) for r in data[MODELS[0]]]
     if len(signature) != 3437 or any([(r["id"], r["speaker"], r["reference"]) for r in data[m]] != signature
@@ -161,7 +164,7 @@ def main():
               "adjacent_repeated_trigram": sum(r["adjacent_repeated_trigram"] for r in details[m]["candidates"]),
               "either_flag": len(details[m]["candidates"])} for m in MODELS]
     manifest = {"dataset_revision": DATA_REVISION, "split": "test",
-                "batch_size": 4, "normalization": "v0.2 and raw", "utterances": len(signature),
+                "batch_size": 4, "ctc_batch_size": args.ctc_batch_size, "normalization": "v0.2 and raw", "utterances": len(signature),
                 "speaker_id_count": len(speakers), "bootstrap_unit": "speaker ID, sampled with replacement",
                 "bootstrap_iterations": args.iterations, "bootstrap_seed": args.seed,
                 "confidence_interval": "95% percentile", "character_space_policy": "spaces included as in jiwer.cer",

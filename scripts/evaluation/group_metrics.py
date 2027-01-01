@@ -59,6 +59,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--vietmed', type=Path, default=ROOT / 'results/local/batch4')
     p.add_argument('--vimd', type=Path, default=ROOT / 'results/local/E1-vimd-v02-batch4-20261228')
+    p.add_argument('--vimd-metrics-root', type=Path, default=ROOT / 'results/runs/E1-vimd-v02-batch4-20261228',
+                   help='Directory containing the matching saved ViMD metrics')
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--iterations', type=int, default=10000)
     p.add_argument('--seed', type=int, default=20261225)
@@ -106,7 +108,7 @@ def main():
         indices = rng.integers(0, len(ids), size=(args.iterations, len(ids)), dtype=np.int32)
         for model, rows in vimd.items():
             by_speaker = {r['speaker']: r for r in rows if scope == 'overall' or r['region'] == scope}
-            metric_path = ROOT / 'results/runs/E1-vimd-v02-batch4-20261228' / ('ctc' if model == 'wav2vec2' else model) / 'metrics.json'
+            metric_path = args.vimd_metrics_root / ('ctc' if model == 'wav2vec2' else model) / 'metrics.json'
             metrics = json.loads(metric_path.read_text(encoding='utf-8'))
             saved = metrics['overall'] if scope == 'overall' else metrics['by_region'][scope]
             for variant, unit in VARIANTS:
