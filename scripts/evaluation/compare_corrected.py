@@ -51,6 +51,13 @@ def main():
         old_rates, new_rates = calculate(old_rows), calculate(new_rows)
         old_metrics = json.loads((old_dir / 'metrics.json').read_text(encoding='utf8'))
         new_metrics = json.loads((new_dir / 'metrics.json').read_text(encoding='utf8'))
+        old_config = json.loads((old_dir / 'config.json').read_text(encoding='utf8'))
+        config = json.loads((new_dir / 'config.json').read_text(encoding='utf8'))
+        parts = old_config.get('part_configs', [old_config])
+        for part in parts:
+            for key in ('model', 'model_revision', 'dataset_revision', 'normalization_version'):
+                if part.get(key) != config.get(key):
+                    raise ValueError(f'Historical and corrected {key} differ: {model}')
         old_saved = old_metrics.get('overall', old_metrics)
         new_saved = new_metrics.get('overall', new_metrics)
         for key in old_rates:
@@ -59,7 +66,6 @@ def main():
         old_hash, new_hash = digest(old_path), digest(new_path)
         if new_metrics.get('predictions_sha256') != new_hash:
             raise ValueError(f'New prediction hash mismatch: {model}')
-        config = json.loads((new_dir / 'config.json').read_text(encoding='utf8'))
         if not config.get('git_commit') or config.get('git_status_porcelain') != '':
             raise ValueError(f'New run lacks clean Git provenance: {model}')
         row = {'dataset': args.dataset, 'model': model, 'rows': len(keys),
