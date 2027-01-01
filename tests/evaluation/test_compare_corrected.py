@@ -124,3 +124,31 @@ def test_export_and_validate_completed_aggregate_results(tmp_path):
     validated, metadata = validate_export(output)
     assert metadata['run_commit'] == commit
     assert len(list(validated.rglob('*.json'))) + len(list(validated.rglob('*.csv'))) == 24
+
+
+def test_comparison_checks_frozen_ids_references_and_rates(tmp_path):
+    predictions = []
+    for index in range(3437):
+        predictions.append({'id': str(index), 'reference': 'one two', 'prediction': 'one three',
+                            'reference_normalized': 'one two', 'prediction_normalized': 'one three'})
+    content = ''.join(json.dumps(r) + '\n' for r in predictions).encode('utf8')
+    import hashlib
+    digest = hashlib.sha256(content).hexdigest()
+    script = Path(__file__).resolve().parents[2] / 'scripts/evaluation/compare_corrected.py'
+    output = tmp_path / 'comparison.csv'
+    cmd = [sys.executable, str(script), '--dataset', 'vietmed', '--output', str(output)]
+    for model in ('small', 'medium', 'ctc'):
+        for side in ('old', 'new'):
+            folder = tmp_path / side / model; folder.mkdir(parents=True)
+            (folder / 'predictions.jsonl').write_bytes(content)
+            config = {'model': model, 'model_revision': 'pinned-model', 'dataset_revision': 'pinned-data',
+                      'normalization_version': 'v0.2', 'git_commit': 'commit', 'git_status_porcelain': '', 'batch_size': 1}
+            (folder / 'config.json').write_text(json.dumps(config), encoding='utf8')
+            metrics = {'wer_raw': .5, 'wer_v02': .5, 'cer_raw': 4 / 7, 'cer_v02': 4 / 7,
+                       'rtf_inference': .02, 'rtf_pipeline': .03, 'elapsed_seconds': 1, 'predictions_sha256': digest}
+            (folder / 'metrics.json').write_text(json.dumps(metrics), encoding='utf8')
+            cmd += [f'--{side}-{model}', str(folder)]
+    subprocess.run(cmd, check=True, capture_output=True)
+    with output.open(encoding='utf8', newline='') as f: rows = list(csv.DictReader(f))
+    assert len(rows) == 3
+    assert all(int(r['different_v02']) == 0 and float(r['delta_wer_v02_percentage_points']) == 0 for r in rows)
