@@ -8,6 +8,7 @@ import pytest
 
 from scripts.evaluation.compare_corrected import calculate, load
 from scripts.evaluation.analyze_vietmed import validate_config
+from scripts.evaluation.import_corrected import expected_files, validate_export
 
 
 def test_calculate_uses_corpus_error_counts():
@@ -65,3 +66,12 @@ def test_record_full_runs_requires_six_clean_configs_and_rejects_duplicates(tmp_
     assert len(rows) == 6
     assert all(r['commit'] == 'abc' and r['config'].startswith('results/runs/') for r in rows)
     assert subprocess.run(cmd, capture_output=True).returncode != 0
+
+
+def test_export_allowlist_has_no_audio_or_per_utterance_files(tmp_path):
+    paths = expected_files()
+    assert len(paths) == 24
+    assert all(p.suffix in ('.json', '.csv') for p in paths)
+    assert all('prediction' not in p.name and 'audio' not in p.name for p in paths)
+    with pytest.raises(ValueError, match='not complete'):
+        validate_export(tmp_path)

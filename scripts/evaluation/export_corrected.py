@@ -23,6 +23,8 @@ def main():
     memory = json.loads(args.preflight.read_text(encoding='utf8'))
     if completion.get('status') != 'complete' or memory.get('status') != 'completed' or memory.get('duration_seconds') != 50.0:
         raise ValueError('Analysis or 50-second dev preflight is incomplete')
+    if memory.get('git_commit') != completion.get('run_commit'):
+        raise ValueError('Preflight and inference used different commits')
     output_runs = args.output / 'results/runs/E1-corrected-20270101'
     for dataset in ('vietmed', 'vimd'):
         for model in ('small', 'medium', 'ctc'):
